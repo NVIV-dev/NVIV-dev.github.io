@@ -1,33 +1,55 @@
+# NVIV Profile Assistant
 
-NVIV Profile Assitant ver. 1.3, 2025.
-Todos los derechos reservados.
+**Versión:** 1.3.9  
+**Año:** 2026  
+**Autor:** NVIV-dev (AJTC)  
+**Titular de derechos patrimoniales:** AJTC  
+**Todos los derechos reservados.**
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+---
 
-Nombre del proyecto: NVIV Profile Assitant.
+## Título del proyecto
 
-Propósito: Ser un repositorio documental y digital de intereses e historias personales.
+  XYZ NVIV Profile (2026)
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+## Propósito
 
-Método de instalación: Aplicación web que no necesita instalarse o instalar programas especiales para visualizarse.
+  Repositorio documental y digital de intereses, proyectos e historias personales.
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+## Método de instalación
 
-Pasos para su uso: Navegación entre enlaces web y visualización de contenido.
+  Aplicación web que puede visualizarse desde un navegador, sin necesidad de instalar programas especiales.
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+## Tecnologías utilizadas
 
-Programación: html + CSS + JavaScript.
+  HTML5, CSS3 y JavaScript.
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+## Uso del proyecto
 
-Contribuciones: Este proyecto sí acepta contribuciones, es un proyecto personal pensado para aprender. Antes de contribuir se debe cominicar con el desarrollador para su autorización. Además, las contribuciones deben respetar la estética original del proyecto.
+  El repositorio se publica con fines documentales, de exhibición y consulta.
 
-Reporte de errores: mediante el correo: 06.uele@gmail.com
+  La publicación del código fuente no constituye una autorización para utilizarlo, reproducirlo, modificarlo, distribuirlo, comercializarlo o crear obras derivadas fuera de los permisos expresamente concedidos por su titular.
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+## Contribuciones
 
-Este proyecto ha sido creado por NVIV-dev (Alan Torres) y está bajo una licencia propietaria. No está permitido copiar, modificar ni distribuir el código sin autorización expresa.
+  Este proyecto es de carácter personal y propietario. No se aceptan modificaciones, integraciones ni contribuciones al código sin autorización previa y expresa del titular.
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  Cualquier propuesta de colaboración deberá ser autorizada antes de incorporarse al proyecto.
+
+## Propiedad intelectual
+
+   XYZ NVIV Profile (2026) ha sido desarrollado por **AJTC**, bajo el seudónimo **NVIV-dev**.
+
+  El código fuente original, la estructura, el diseño, la organización y los elementos creativos propios del proyecto están protegidos por los derechos de autor aplicables.
+
+  Queda prohibida su reproducción, modificación, distribución, publicación, sublicencia o explotación comercial sin autorización previa y expresa del titular.
+
+  Los recursos de terceros conservan sus respectivos autores y condiciones de licencia.
+
+## Licencia
+
+  Este proyecto se distribuye bajo una **licencia propietaria y restrictiva**. No es software de código abierto y no concede permisos generales de reutilización.
+
+  Consulta el archivo [LICENSE](./LICENSE) para conocer las condiciones aplicables.
+
+**Copyright © 2026 AJTC (NVIV-dev). Todos los derechos reservados.**
