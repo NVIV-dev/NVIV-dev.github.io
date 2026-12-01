@@ -138,8 +138,7 @@
       .avatar-viewer.is-open { opacity: 1; visibility: visible; }
       .avatar-viewer img { display: block; width: min(100%, 520px); max-width: 100%; min-width: 0; height: auto; max-height: 78dvh; object-position: center; border-radius: 0; object-fit: contain; transform: none; transition: opacity 220ms ease; }
       .avatar-viewer.is-open img { transform: none; }
-      .avatar-viewer.is-profile-view #viewer-image { border-radius: 50%; }
-      .avatar-viewer.is-profile-view #viewer-image-2, .avatar-viewer.is-profile-view #viewer-image-3 { border-radius: 0; }
+            .avatar-viewer.is-profile-view #viewer-image-2, .avatar-viewer.is-profile-view #viewer-image-3 { border-radius: 0; }
       .viewer-gallery { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; width: 100%; max-width: 100%; min-width: 0; min-height: 0; margin-inline: auto; }
       #viewer-image-2, #viewer-image-3 { display: none; }
       .avatar-viewer.is-post .viewer-gallery { width: min(100%, 900px); max-height: 88dvh; overflow-x: hidden; overflow-y: auto; }
@@ -168,6 +167,11 @@
       #gif-next { position: absolute; z-index: 2147483647; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: none; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #1DA1F2; color: #fff; font-size: 24px; cursor: pointer; }
       .avatar-viewer.is-open.is-gif-view #gif-next { display: grid; }
       #gif-next:disabled { opacity: .6; cursor: wait; }
+      #posts-random-next { position: absolute; z-index: 2147483647; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); display: none; place-items: center; width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; color: #fff; background: rgba(29,161,242,.25); box-shadow: 0 4px 14px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); font-size: 24px; cursor: pointer; }
+      .avatar-viewer.is-open.is-post-random-view #posts-random-next { display: grid; }
+      #posts-random-next:active { background: rgba(255,255,255,.12); }
+      #posts-random-next:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
       #gif-next:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
       #book-email { position: absolute; z-index: 2147483647; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: none; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #1DA1F2; color: #fff; font-size: 22px; cursor: pointer; }
       .avatar-viewer.is-open.is-book-view #book-email { display: grid; }
@@ -177,6 +181,14 @@
       .viewer-close, #toggle-playlist-2[aria-pressed="true"] { background: rgba(255, 0, 0, .25) !important; }
       #book-email { background: rgba(255, 215, 0, .25) !important; }
       .viewer-close:active, #gif-next:active, #book-email:active, #toggle-playlist-2:active, #switch-playlist:active, #scroll-to-top:active { background: rgba(255, 255, 255, .12) !important; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+      /* Todas las imágenes ampliadas conservan su proporción rectangular o cuadrada. */
+      #avatar-viewer .viewer-gallery img,
+      #avatar-viewer .viewer-gallery img.is-gray-emoji {
+        border-radius: 0 !important;
+        transform: none !important;
+        aspect-ratio: auto !important;
+        object-fit: contain !important;
+      }
       @media (prefers-reduced-motion: reduce) { .launch-layer { animation-duration: 1ms; } #x-screen, .launch-layer.is-fading { transition-duration: 1ms; } }
       #pinned-link-button { position: absolute; z-index: 2147483647; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: none; place-items: center; width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; border: 1px solid rgba(255, 255, 255, .12); border-radius: 50%; color: #fff; background: rgba(29, 161, 242, .25); box-shadow: 0 4px 14px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); font-size: 22px; cursor: pointer; }
       .avatar-viewer.is-open.is-pinned-link-view #pinned-link-button { display: grid; }
@@ -191,6 +203,16 @@
       .profile-post .post-body #pinned-extra-image-button { width: 100%; }
       #pinned-extra-image-button img { display: block; width: 100%; height: auto; }
       .pinned-image-separator { width: 100vw; height: 1px; background: rgba(255,255,255,0.35); margin: 0; position: relative; left: 50%; transform: translateX(-50%); }
+    
+      @keyframes postsTabHint {
+        0%, 2%, 4%, 6%, 100% { color: inherit; }
+        1%, 3%, 5% { color: #ff3030; }
+      }
+      .tab[data-tab-page="posts-page"] { animation: postsTabHint 12s linear infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .tab[data-tab-page="posts-page"] { animation: none; }
+      }
+
     </style>
   </head>
   <body>
@@ -247,12 +269,9 @@
                   <div class="post-menu" aria-label="Opciones"><span class="icon-slot"><i class="fa-solid fa-ellipsis" style="color: rgb(255, 255, 255);"></i></span></div>
                 </div>
                 <div id="post-image-slot" class="post-media">
-                  <div class="post-image-group" data-post-view="pair">
-                    <button class="post-image-button" type="button" aria-label="Ampliar primera y segunda imagen del Post">
-                      <img draggable="false" src="https://drive.google.com/thumbnail?id=1bx_YX2c94SSFmlOlj_L2dDxzxBcuzhUo&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1bx_YX2c94SSFmlOlj_L2dDxzxBcuzhUo=s1600';" alt="Primera imagen de la publicación">
-                    </button>
-                    <button class="post-image-button" type="button" aria-label="Ampliar primera y segunda imagen del Post">
-                      <img draggable="false" src="https://drive.google.com/thumbnail?id=1Ucpk3inpDqyKRznVLUiaL0Zz-4IQX_Sx&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1Ucpk3inpDqyKRznVLUiaL0Zz-4IQX_Sx=s1600';" alt="Segunda imagen de la publicación" loading="lazy">
+                  <div class="post-image-group" data-post-view="single">
+                    <button class="post-image-button" type="button" aria-label="Ampliar imagen del Post">
+                      <img draggable="false" src="https://drive.google.com/thumbnail?id=15bnLYJwxrbCp1KWgCU2vrxPK7ZMAoXcL&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/15bnLYJwxrbCp1KWgCU2vrxPK7ZMAoXcL=s1600';" alt="Imagen de la publicación">
                     </button>
                   </div>
                 </div>
@@ -1162,6 +1181,7 @@
       <div id="avatar-viewer" class="avatar-viewer" role="dialog" aria-modal="true" aria-label="Imagen de perfil ampliada" aria-hidden="true">
         <button id="book-email" type="button" aria-label="Abrir página del libro"><i class="fa-solid fa-cart-plus" style="color: rgb(255, 255, 255);" aria-hidden="true"></i></button>
         <button id="gif-next" type="button" aria-label="Siguiente GIF"><i class="fa-solid fa-angle-right" style="color: rgb(255, 255, 255);" aria-hidden="true"></i></button>
+        <button id="posts-random-next" type="button" aria-label="Mostrar otra imagen aleatoria de Posts"><i class="fa-solid fa-arrow-left" style="color: rgb(255, 255, 255);" aria-hidden="true"></i></button>
         <button id="close-avatar" class="viewer-close" type="button" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
         <a id="pinned-link-button" aria-label="Abrir enlace" target="_blank" rel="noopener noreferrer" hidden><i class="fa-solid fa-link" style="color: rgb(255, 255, 255);"></i></a>
         <div class="viewer-gallery">
@@ -1714,7 +1734,7 @@
             avatarViewer.classList.remove(
               'is-book-view', 'is-emoji-view', 'is-pinned-link-view',
               'is-pinned-extra-view', 'is-post', 'is-feed-image',
-              'is-profile-view', 'is-gif-view'
+              'is-profile-view', 'is-gif-view', 'is-post-random-view'
             );
           };
           const onFadeEnd = event => {
@@ -1808,6 +1828,7 @@
         postImages.forEach(image => {
           image.addEventListener('click', () => {
             prepareSingleImageViewer(image, `${image.alt || 'Imagen del Post'} ampliada`);
+            avatarViewer.classList.add('is-post-random-view');
           });
         });
         document.addEventListener('contextmenu', event => {
@@ -1914,7 +1935,7 @@
           viewerImage2.src = '';
           viewerImage3.src = '';
           avatarViewer.classList.remove('is-post');
-          avatarViewer.classList.add('is-feed-image', 'is-open', 'is-gif-view');
+          avatarViewer.classList.add('is-feed-image', 'is-open', 'is-gif-view', 'is-post-random-view');
           avatarViewer.setAttribute('aria-hidden', 'false');
           avatarViewer.setAttribute('aria-label', 'GIF ampliado: botón para avanzar al siguiente');
           updateScrollToTopButton();
@@ -1985,6 +2006,39 @@
           }, { once: true });
           image.src = animationSource;
         }
+        const postsRandomNextButton = document.querySelector('#posts-random-next');
+        let currentRandomPostImage = null;
+        async function showRandomPostImage() {
+          const candidates = [...document.querySelectorAll('#posts-page .image-post-button img')];
+          if (!candidates.length) return;
+          const available = candidates.filter(image => image !== currentRandomPostImage);
+          const pool = available.length ? available : candidates;
+          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          currentRandomPostImage = chosen;
+          const source = chosen.dataset.postSrc || chosen.currentSrc || chosen.src;
+          if (chosen.dataset.postSrc) await preparePostImage(chosen);
+          const gifState = postGifStates.get(chosen);
+          if (gifState) {
+            if (!gifState.ready) {
+              await preparePostImage(chosen);
+            }
+            if (gifState.ready) {
+              startGifSlideshow(gifState);
+              avatarViewer.classList.add('is-post-random-view');
+              return;
+            }
+          }
+          stopGifSlideshow();
+          prepareSingleImageViewer(
+            { src: chosen.currentSrc || chosen.src || source, currentSrc: chosen.currentSrc || chosen.src || source, alt: chosen.alt },
+            `${chosen.alt || 'Imagen de Posts'} ampliada`
+          );
+          avatarViewer.classList.add('is-post-random-view');
+        }
+        postsRandomNextButton.addEventListener('click', event => {
+          event.stopPropagation();
+          showRandomPostImage().catch(error => console.warn('No se pudo cambiar la imagen de Posts:', error));
+        });
         function playPostGif(state) {
           if (!state.ready) return;
           for (const other of postGifStates.values()) {
@@ -2002,7 +2056,12 @@
           button.addEventListener('click', event => {
             const image = button.querySelector('img');
             const state = postGifStates.get(image);
-            if (state) { event.stopImmediatePropagation(); startGifSlideshow(state); }
+            if (state) {
+              currentRandomPostImage = image;
+              event.stopImmediatePropagation();
+              startGifSlideshow(state);
+              avatarViewer.classList.add('is-post-random-view');
+            }
           }, true);
         });
         const postImageObserver = new IntersectionObserver(entries => {
@@ -2019,6 +2078,10 @@
             ].some(id => (image.currentSrc || image.src).includes(id));
 
             prepareSingleImageViewer(image, `${image.alt || 'Imagen'} ampliada`);
+            if (image.closest('#posts-page')) {
+              currentRandomPostImage = image;
+              avatarViewer.classList.add('is-post-random-view');
+            }
             avatarViewer.classList.remove('is-project-link-view', 'is-pinned-extra-view');
             pinnedLinkButton.removeAttribute('href');
             pinnedLinkButton.hidden = true;
