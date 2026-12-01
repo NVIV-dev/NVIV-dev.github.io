@@ -173,6 +173,12 @@
       #posts-random-next { position: absolute; z-index: 2147483647; right: max(16px, env(safe-area-inset-right)); left: auto; bottom: max(16px, env(safe-area-inset-bottom)); display: none; place-items: center; width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; color: #fff; background: rgba(29,161,242,.25); box-shadow: 0 4px 14px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); font-size: 24px; cursor: pointer; }
       .avatar-viewer.is-open.is-post-random-view #posts-random-next,
       .avatar-viewer.is-open.is-profile-random-view #posts-random-next { display: grid; }
+      .avatar-viewer.is-open.is-profile-image-link-view #pinned-link-button {
+        display: grid;
+        bottom: calc(max(16px, env(safe-area-inset-bottom)) + 72px);
+        background: rgba(0, 190, 95, .88);
+        border-color: rgba(255, 255, 255, .2);
+      }
       #posts-random-next:active { background: rgba(255,255,255,.12); }
       #posts-random-next:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
@@ -1181,7 +1187,7 @@
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1D-XszJgW1-YeoYX2ekoZ1EqHvPMcPsEo&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1D-XszJgW1-YeoYX2ekoZ1EqHvPMcPsEo=s2400';" alt="pl004" loading="lazy">
             </button>
           </article>
-          <article class="image-post">
+          <article class="image-post" data-link-url="https://g-store.neocities.org/G-STORE/02%20BOOKS/eadlg">
             <button class="image-post-button" type="button" aria-label="Ampliar imagen de Perfil">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1MjgdTjYca9Nq3avhphL3qHYjAyJxhH29&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1MjgdTjYca9Nq3avhphL3qHYjAyJxhH29=s2400';" alt="libro" loading="lazy">
             </button>
@@ -1250,7 +1256,7 @@
           event.preventDefault();
           event.stopPropagation();
           if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
-          avatarViewer.classList.remove('is-open');
+          avatarViewer.classList.remove('is-open', 'is-profile-image-link-view');
           avatarViewer.setAttribute('aria-hidden', 'true');
           avatarViewer.style.removeProperty('opacity');
           avatarViewer.style.removeProperty('visibility');
@@ -2104,9 +2110,19 @@
           preloadNextRandomImage(candidates, chosen, false);
           stopGifSlideshow();
           prepareSingleImageViewer(chosen, `${chosen.alt || 'Imagen de Perfil'} ampliada`);
-          avatarViewer.classList.remove('is-post-random-view');
-          avatarViewer.classList.remove('is-post-random-view');
+          avatarViewer.classList.remove('is-post-random-view', 'is-profile-image-link-view');
           avatarViewer.classList.add('is-profile-random-view');
+
+          // Cada imagen puede declarar su propia URL en el contenedor, en data-link-url.
+          const imageContainer = chosen.closest('.image-post');
+          const imageLinkUrl = imageContainer?.dataset.linkUrl?.trim();
+          pinnedLinkButton.removeAttribute('href');
+          pinnedLinkButton.hidden = true;
+          if (imageLinkUrl) {
+            pinnedLinkButton.href = imageLinkUrl;
+            pinnedLinkButton.hidden = false;
+            avatarViewer.classList.add('is-profile-image-link-view');
+          }
         }
         function playPostGif(state) {
           if (!state.ready) return;
