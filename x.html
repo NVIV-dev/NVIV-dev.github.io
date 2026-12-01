@@ -1732,7 +1732,36 @@
           try { stopGifSlideshow(); } catch (error) { console.warn('No se pudo detener el GIF:', error); }
           updateScrollToTopButton();
         }
+        function resetViewerGalleryMode() {
+          avatarViewer.classList.remove('is-emoji-view');
+          [viewerImage, viewerImage2, viewerImage3].forEach(image => {
+            image.classList.remove('is-gray-emoji');
+            image.style.filter = '';
+          });
+          // Forzar el ocultamiento de las imágenes secundarias, incluso si alguna
+          // clase CSS residual intenta volver a mostrarlas.
+          viewerImage.style.display = 'block';
+          viewerImage2.style.display = 'none';
+          viewerImage3.style.display = 'none';
+          const caption = document.querySelector('#emoji-viewer-caption');
+          if (caption) caption.style.display = 'none';
+        }
+        function prepareSingleImageViewer(image, label) {
+          resetViewerGalleryMode();
+          viewerImage.src = image.currentSrc || image.src;
+          viewerImage.alt = label || `${image.alt || 'Imagen'} ampliada`;
+          viewerImage2.removeAttribute('src');
+          viewerImage3.removeAttribute('src');
+          avatarViewer.classList.remove('is-emoji-view', 'is-post', 'is-profile-view');
+          avatarViewer.classList.add('is-feed-image', 'is-open');
+          avatarViewer.setAttribute('aria-label', viewerImage.alt);
+          avatarViewer.setAttribute('aria-hidden', 'false');
+          updateScrollToTopButton();
+        }
         function showImages(isPost) {
+          resetViewerGalleryMode();
+          viewerImage2.removeAttribute('src');
+          viewerImage3.removeAttribute('src');
           if (!isPost) stopAllActivePlaylists();
           if (isPost) {
             viewerImage.src = postImages[0].src;
@@ -1755,14 +1784,18 @@
         animatedEmojis.forEach(emoji => {
           emoji.addEventListener('click', event => {
             event.stopPropagation();
+            resetViewerGalleryMode();
             stopGifSlideshow();
             [viewerImage, viewerImage2, viewerImage3].forEach((viewer, index) => {
               const source = animatedEmojis[index];
-              viewer.src = source ? source.src : '';
+              viewer.src = source ? source.currentSrc || source.src : '';
               viewer.alt = source ? `${source.alt} ampliado` : '';
+              viewer.style.display = source ? 'block' : 'none';
               viewer.classList.toggle('is-gray-emoji', Boolean(source && source.alt === '🖕'));
             });
-            avatarViewer.classList.remove('is-post', 'is-feed-image', 'is-book-view');
+            const emojiCaption = document.querySelector('#emoji-viewer-caption');
+            if (emojiCaption) emojiCaption.style.display = 'block';
+            avatarViewer.classList.remove('is-post', 'is-feed-image', 'is-book-view', 'is-profile-view');
             avatarViewer.classList.add('is-emoji-view', 'is-open');
             avatarViewer.setAttribute('aria-label', 'Tres iconos ampliados');
             avatarViewer.setAttribute('aria-hidden', 'false');
@@ -1774,32 +1807,7 @@
         });
         postImages.forEach(image => {
           image.addEventListener('click', () => {
-            const pair = image.closest('[data-post-view="pair"]');
-            if (pair) {
-              const pairImages = pair.querySelectorAll('img');
-              viewerImage.src = pairImages[0].currentSrc || pairImages[0].src;
-              viewerImage.alt = 'Primera imagen de la publicación ampliada';
-              viewerImage2.src = pairImages[1].currentSrc || pairImages[1].src;
-              viewerImage2.alt = 'Segunda imagen de la publicación ampliada';
-              viewerImage3.src = '';
-              avatarViewer.classList.add('is-post');
-              avatarViewer.classList.remove('is-feed-image');
-              avatarViewer.setAttribute('aria-label', 'Primera y segunda imagen del Post ampliadas');
-              avatarViewer.classList.add('is-open');
-              avatarViewer.setAttribute('aria-hidden', 'false');
-              updateScrollToTopButton();
-              return;
-            }
-            viewerImage.src = image.currentSrc || image.src;
-            viewerImage.alt = `${image.alt} ampliada`;
-            viewerImage2.src = '';
-            viewerImage3.src = '';
-            avatarViewer.classList.remove('is-post', 'is-profile-view');
-            avatarViewer.classList.add('is-feed-image');
-            avatarViewer.setAttribute('aria-label', 'Imagen del Post ampliada');
-            avatarViewer.classList.add('is-open');
-            avatarViewer.setAttribute('aria-hidden', 'false');
-            updateScrollToTopButton();
+            prepareSingleImageViewer(image, `${image.alt || 'Imagen del Post'} ampliada`);
           });
         });
         document.addEventListener('contextmenu', event => {
@@ -2005,28 +2013,22 @@
         document.querySelectorAll('#posts-page img[data-post-src]').forEach(image => postImageObserver.observe(image.closest('.image-post')));
         feedImages.forEach(image => {
           image.addEventListener('click', () => {
-            const isProjectImage = [ '1rY3uv3zromGVzslQtd9pC0XIyS-LcZ0U', '1dSJkAa7ppTLDBOuPppRRlaZ--ZTwWPK1' ].some(id => image.currentSrc.includes(id) || image.src.includes(id));
-            avatarViewer.classList.toggle('is-book-view', image.alt.trim().toLowerCase() === 'libro');
-            viewerImage.src = image.currentSrc || image.src;
-            viewerImage.alt = `${image.alt} ampliada`;
-            viewerImage2.src = '';
-            viewerImage3.src = '';
-            avatarViewer.classList.remove('is-post', 'is-profile-view', 'is-project-link-view');
-            pinnedLinkButton.removeAttribute('href'); pinnedLinkButton.hidden = true;
+            const isProjectImage = [
+              '1rY3uv3zromGVzslQtd9pC0XIyS-LcZ0U',
+              '1dSJkAa7ppTLDBOuPppRRlaZ--ZTwWPK1'
+            ].some(id => (image.currentSrc || image.src).includes(id));
+
+            prepareSingleImageViewer(image, `${image.alt || 'Imagen'} ampliada`);
+            avatarViewer.classList.remove('is-project-link-view', 'is-pinned-extra-view');
+            pinnedLinkButton.removeAttribute('href');
+            pinnedLinkButton.hidden = true;
+
             if (isProjectImage) {
-              pinnedLinkButton.href = 'https://intellysis-dev.github.io/inmotion1.github.io/index.html'; pinnedLinkButton.hidden = false;
+              pinnedLinkButton.href = 'https://intellysis-dev.github.io/inmotion1.github.io/index.html';
+              pinnedLinkButton.hidden = false;
               avatarViewer.classList.add('is-project-link-view');
             }
-            avatarViewer.classList.add('is-feed-image');
-            avatarViewer.setAttribute('aria-label', 'Imagen de publicación ampliada');
-            avatarViewer.classList.add('is-open');
-            avatarViewer.setAttribute('aria-hidden', 'false');
-            updateScrollToTopButton();
           });
-        });
-        bookEmailButton.addEventListener('click', event => {
-          event.stopPropagation();
-          window.open('https://g-store.neocities.org/test/librogratis', '_blank', 'noopener,noreferrer'); //book01
         });
         pinnedExtraImageButton.addEventListener('click', event => {
           event.stopPropagation();
@@ -2034,6 +2036,7 @@
         });
         function openPinnedExtraImage(button, altText, href) {
           stopGifSlideshow();
+          resetViewerGalleryMode();
           const image = button.querySelector('img');
           viewerImage.src = image.currentSrc || image.src;
           viewerImage.alt = altText;
