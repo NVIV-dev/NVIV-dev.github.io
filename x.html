@@ -55,8 +55,9 @@
       .alias, .metadata { color: #71767b; }
       .alias { margin: 1px 0 15px; font-size: 15px; }
       .bio { margin: 0 0 14px; font-size: 15px; line-height: 1.35; }
-      .animated-emoji { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; cursor: zoom-in; }
+      .animated-emoji { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; cursor: default !important; pointer-events: none !important; user-select: none !important; -webkit-user-drag: none; }
       .animated-emoji[alt="🖕"] { filter: grayscale(100%); }
+      .bio picture:has(> img.animated-emoji) { pointer-events: none !important; cursor: default !important; }
       .follow-stats { display: flex; gap: 20px; margin: 0 0 16px; color: #71767b; font-size: 14px; }
       .follow-stats strong { color: #e7e9ea; font-weight: 700; }
       .metadata { display: flex; flex-direction: column; flex-wrap: wrap; gap: 7px 16px; margin-top: 12px; margin-bottom: 16px; font-size: 14px; }
@@ -167,6 +168,7 @@
       #gif-next { position: absolute; z-index: 2147483647; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: none; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #1DA1F2; color: #fff; font-size: 24px; cursor: pointer; }
       .avatar-viewer.is-open.is-gif-view #gif-next { display: grid; }
       .avatar-viewer.is-open.is-post-random-view #gif-next { display: none !important; }
+      .avatar-viewer.is-open.is-post-random-view #gif-next { display: none !important; }
       #gif-next:disabled { opacity: .6; cursor: wait; }
       #posts-random-next { position: absolute; z-index: 2147483647; right: max(16px, env(safe-area-inset-right)); left: auto; bottom: max(16px, env(safe-area-inset-bottom)); display: none; place-items: center; width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; color: #fff; background: rgba(29,161,242,.25); box-shadow: 0 4px 14px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); font-size: 24px; cursor: pointer; }
       .avatar-viewer.is-open.is-post-random-view #posts-random-next { display: grid; }
@@ -221,13 +223,15 @@
       .pinned-image-separator { width: 100vw; height: 1px; background: rgba(255,255,255,0.35); margin: 0; position: relative; left: 50%; transform: translateX(-50%); }
     
       @keyframes postsTabHint {
-        0%, 4%, 8%, 12%, 16%, 20%, 100% { color: inherit; }
-        2%, 6%, 10%, 14%, 18% { color: #ff3030; }
+        0%, 3%, 6%, 9%, 12%, 15%, 18%, 100% { color: #ffffff; }
+        1.5%, 4.5%, 7.5%, 10.5%, 13.5%, 16.5% { color: #ff2020; }
       }
-      /* 1.25 s de tres destellos rápidos + 5 s de pausa. */
-      .tab[data-tab-page="posts-page"] { animation: postsTabHint 6.25s linear infinite; }
+      .tab[data-tab-page="posts-page"] {
+        color: #ffffff !important;
+        animation: postsTabHint 6.5s steps(1, end) infinite !important;
+      }
       @media (prefers-reduced-motion: reduce) {
-        .tab[data-tab-page="posts-page"] { animation: none; }
+        
       }
 
     </style>
@@ -1198,7 +1202,7 @@
       <div id="avatar-viewer" class="avatar-viewer" role="dialog" aria-modal="true" aria-label="Imagen de perfil ampliada" aria-hidden="true">
         <button id="book-email" type="button" aria-label="Abrir página del libro"><i class="fa-solid fa-cart-plus" style="color: rgb(255, 255, 255);" aria-hidden="true"></i></button>
         <button id="gif-next" type="button" aria-label="Siguiente GIF"><i class="fa-solid fa-angle-right" style="color: rgb(255, 255, 255);" aria-hidden="true"></i></button>
-        <button id="posts-random-next" type="button" aria-label="Mostrar otra imagen aleatoria de Posts"><i class="fa-solid fa-arrow-left" style="color: rgb(255, 255, 255);" aria-hidden="true"></i></button>
+        <button id="posts-random-next" type="button" aria-label="Mostrar otra imagen aleatoria de Posts"><i class="fa-solid fa-circle-chevron-right" style="color: rgb(255, 255, 255);" aria-hidden="true"></i></button>
         <button id="close-avatar" class="viewer-close" type="button" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
         <a id="pinned-link-button" aria-label="Abrir enlace" target="_blank" rel="noopener noreferrer" hidden><i class="fa-solid fa-link" style="color: rgb(255, 255, 255);"></i></a>
         <div class="viewer-gallery">
@@ -1818,32 +1822,27 @@
           updateScrollToTopButton();
         }
         avatarButton.addEventListener('click', () => showImages(false));
+        // Los tres emojis del robot/manos son decorativos y no abren el visor.
         animatedEmojis.forEach(emoji => {
-          emoji.addEventListener('click', event => {
-            event.stopPropagation();
-            resetViewerGalleryMode();
-            stopGifSlideshow();
-            [viewerImage, viewerImage2, viewerImage3].forEach((viewer, index) => {
-              const source = animatedEmojis[index];
-              viewer.src = source ? source.currentSrc || source.src : '';
-              viewer.alt = source ? `${source.alt} ampliado` : '';
-              viewer.style.display = source ? 'block' : 'none';
-              viewer.classList.toggle('is-gray-emoji', Boolean(source && source.alt === '🖕'));
-            });
-            const emojiCaption = document.querySelector('#emoji-viewer-caption');
-            if (emojiCaption) emojiCaption.style.display = 'block';
-            avatarViewer.classList.remove('is-post', 'is-feed-image', 'is-book-view', 'is-profile-view');
-            avatarViewer.classList.add('is-emoji-view', 'is-open');
-            avatarViewer.setAttribute('aria-label', 'Tres iconos ampliados');
-            avatarViewer.setAttribute('aria-hidden', 'false');
-            updateScrollToTopButton();
-          });
+          emoji.style.cursor = 'default';
+          emoji.style.pointerEvents = 'none';
+          emoji.removeAttribute('onclick');
+          emoji.removeAttribute('tabindex');
+          emoji.removeAttribute('role');
+          const picture = emoji.closest('picture');
+          if (picture) {
+            picture.style.pointerEvents = 'none';
+            picture.removeAttribute('onclick');
+            picture.removeAttribute('tabindex');
+            picture.removeAttribute('role');
+          }
         });
         document.querySelectorAll('.post-avatar-button').forEach(button => {
           button.addEventListener('click', () => showImages(false));
         });
         postImages.forEach(image => {
           image.addEventListener('click', () => {
+            stopGifSlideshow();
             prepareSingleImageViewer(image, `${image.alt || 'Imagen del Post'} ampliada`);
             avatarViewer.classList.add('is-post-random-view');
           });
@@ -1904,13 +1903,15 @@
         }
         let currentViewerGif = null;
         function showSlideshowGif(state) {
-          if (!gifSlideshowActive) return;
+          if (!gifSlideshowActive || !state || !state.source) return;
           currentViewerGif = state;
           viewerImage.removeAttribute('src');
-          if (gifViewerUrl) URL.revokeObjectURL(gifViewerUrl);
-          gifViewerUrl = state.blob ? URL.createObjectURL(state.blob) : null;
           viewerImage.alt = state.image.alt + ' ampliada';
-          viewerImage.src = gifViewerUrl || state.source;
+          viewerImage.src = state.source;
+          viewerImage2.removeAttribute('src');
+          viewerImage3.removeAttribute('src');
+          viewerImage2.style.display = 'none';
+          viewerImage3.style.display = 'none';
         }
         function shuffledGifRound(states, previous) {
           const round = states.slice();
@@ -1942,128 +1943,121 @@
           }
         });
         function startGifSlideshow(state) {
-          if (!state.ready) return;
-          stopGifSlideshow();
-          for (const other of postGifStates.values()) {
-            other.button.classList.remove('gif-playing');
-            other.button.classList.add('gif-paused');
-            if (other.ready) other.image.removeAttribute('src');
-          }
-          viewerImage2.src = '';
-          viewerImage3.src = '';
-          avatarViewer.classList.remove('is-post');
-          avatarViewer.classList.add('is-feed-image', 'is-open', 'is-gif-view', 'is-post-random-view');
-          avatarViewer.setAttribute('aria-hidden', 'false');
-          avatarViewer.setAttribute('aria-label', 'GIF ampliado: botón para avanzar al siguiente');
-          updateScrollToTopButton();
-          gifSlideshowActive = true;
-          showSlideshowGif(state);
-          const remaining = [...document.querySelectorAll('#posts-page img[data-post-src]')];
-          async function discoverGifs() {
-            while (gifSlideshowActive && remaining.length) await preparePostImage(remaining.shift());
-          }
-          gifDiscoveryPromise = Promise.all([discoverGifs(), discoverGifs(), discoverGifs()]);
+          if (!state) return;
+          const openGif = () => {
+            stopGifSlideshow();
+            resetViewerGalleryMode();
+            viewerImage2.removeAttribute('src');
+            viewerImage3.removeAttribute('src');
+            viewerImage2.style.display = 'none';
+            viewerImage3.style.display = 'none';
+            avatarViewer.classList.remove('is-post', 'is-emoji-view');
+            avatarViewer.classList.add('is-feed-image', 'is-open', 'is-gif-view', 'is-post-random-view');
+            avatarViewer.setAttribute('aria-hidden', 'false');
+            avatarViewer.setAttribute('aria-label', 'GIF ampliado');
+            updateScrollToTopButton();
+            gifSlideshowActive = true;
+            showSlideshowGif(state);
+          };
+          if (state.ready) openGif();
+          else if (state.loadingPromise) state.loadingPromise.then(loaded => {
+            if (loaded && loaded.ready) openGif();
+            else showRandomPostImage();
+          });
+          else showRandomPostImage();
         }
         const postGifStates = new Map();
         async function preparePostImage(image) {
-          if (image.dataset.postPreparing) return;
+          const existing = postGifStates.get(image);
+          if (existing) {
+            if (existing.loadingPromise) await existing.loadingPromise;
+            return existing;
+          }
+          if (image.dataset.postPreparing === 'true') {
+            return new Promise(resolve => {
+              const wait = () => {
+                const state = postGifStates.get(image);
+                if (state && state.ready) resolve(state);
+                else if (image.dataset.postPreparing !== 'true') resolve(state || null);
+                else requestAnimationFrame(wait);
+              };
+              wait();
+            });
+          }
+
           image.dataset.postPreparing = 'true';
           image.loading = 'eager';
-          const source = image.dataset.postSrc;
-          const markedGif = image.alt.trim().toLowerCase().startsWith('gif');
-          if (!markedGif) {
-            image.src = source;
-            return;
-          }
+          const source = image.dataset.postSrc || image.src;
           const fallback = (image.getAttribute('onerror') || '').match(/this.src='([^']+)'/);
           const driveId = source.match(/[?&]id=([^&]+)/);
-          const originalSource = driveId ? 'https://lh3.googleusercontent.com/d/' + driveId[1] + '=s0' : null;
-          let blob;
-          for (const url of [...new Set([originalSource, fallback && fallback[1], source].filter(Boolean))]) {
-            try {
-              const response = await fetch(url);
-              if (!response.ok) continue;
-              const candidate = await response.blob();
-              if (!candidate.type.startsWith('image/')) continue;
-              if (markedGif) {
-                const header = new Uint8Array(await candidate.slice(0, 6).arrayBuffer());
-                if (!String.fromCharCode(...header).startsWith('GIF8')) continue;
-              }
-              blob = candidate;
-              break;
-            } catch (error) {}
+          const candidates = [...new Set([
+            driveId ? 'https://lh3.googleusercontent.com/d/' + driveId[1] + '=s1600' : null,
+            fallback && fallback[1],
+            source
+          ].filter(Boolean))];
+          const isGif = image.alt.trim().toLowerCase().startsWith('gif');
+
+          if (!isGif) {
+            image.src = source;
+            image.dataset.postPreparing = 'false';
+            return null;
           }
-          const signature = blob ? new Uint8Array(await blob.slice(0, 6).arrayBuffer()) : [];
-          const isGif = markedGif;
-          if (!isGif) { image.src = blob ? URL.createObjectURL(blob) : source; return; }
+
           const button = image.closest('.image-post-button');
-          const animationSource = blob ? URL.createObjectURL(blob) : (originalSource || source);
-          const canvas = document.createElement('canvas');
-          canvas.className = 'gif-preview';
-          canvas.setAttribute('aria-hidden', 'true');
           button.classList.add('gif-paused');
-          button.append(canvas);
-          const duration = blob ? gifCycleDuration(new Uint8Array(await blob.arrayBuffer())) : null;
-          const state = { image, button, canvas, source: animationSource, blob, duration, ready: false };
-          postGifStates.set(image, state);
           button.setAttribute('aria-label', 'Ampliar GIF');
-          image.removeAttribute('onerror');
-          const previewSources = [...new Set([animationSource, source, fallback && fallback[1]].filter(Boolean))];
-          let previewIndex = 0;
-          image.addEventListener('error', () => {
-            previewIndex++;
-            if (previewIndex < previewSources.length) image.src = previewSources[previewIndex];
+          const state = { image, button, source: candidates[0], ready: false, loadingPromise: null };
+          postGifStates.set(image, state);
+
+          state.loadingPromise = new Promise(resolve => {
+            let index = 0;
+            const probe = new Image();
+            const tryNext = () => {
+              if (index >= candidates.length) {
+                image.dataset.postPreparing = 'false';
+                resolve(state);
+                return;
+              }
+              state.source = candidates[index++];
+              probe.onload = () => {
+                state.ready = true;
+                image.removeAttribute('onerror');
+                image.src = state.source;
+                image.dataset.postPreparing = 'false';
+                resolve(state);
+              };
+              probe.onerror = tryNext;
+              probe.src = state.source;
+            };
+            tryNext();
           });
-          image.addEventListener('load', function capturePreview() {
-            canvas.width = image.naturalWidth;
-            canvas.height = image.naturalHeight;
-            canvas.getContext('2d').drawImage(image, 0, 0);
-            state.ready = true;
-            image.removeAttribute('src');
-          }, { once: true });
-          image.src = animationSource;
+          await state.loadingPromise;
+          return state;
         }
+
         const postsRandomNextButton = document.querySelector('#posts-random-next');
         let currentRandomPostImage = null;
         async function showRandomPostImage() {
           const candidates = [...document.querySelectorAll('#posts-page .image-post-button img')];
           if (!candidates.length) return;
-
           const available = candidates.filter(image => image !== currentRandomPostImage);
           const pool = available.length ? available : candidates;
           const chosen = pool[Math.floor(Math.random() * pool.length)];
           currentRandomPostImage = chosen;
 
-          // Preparar el recurso si todavía está en carga diferida.
-          if (chosen.dataset.postSrc && !postGifStates.has(chosen) && !chosen.dataset.postPreparing) {
-            await preparePostImage(chosen);
-          }
-
-          let gifState = postGifStates.get(chosen);
-          if (gifState) {
-            // Esperar a que el GIF haya generado su primer fotograma de vista previa.
-            if (!gifState.ready) {
-              await new Promise(resolve => {
-                if (gifState.ready) return resolve();
-                const finish = () => resolve();
-                chosen.addEventListener('load', finish, { once: true });
-                chosen.addEventListener('error', finish, { once: true });
-              });
-              gifState = postGifStates.get(chosen) || gifState;
-            }
-            if (gifState.ready) {
-              startGifSlideshow(gifState);
-              avatarViewer.classList.add('is-post-random-view');
+          if (chosen.alt.trim().toLowerCase().startsWith('gif')) {
+            const state = await preparePostImage(chosen);
+            if (state && state.ready) {
+              startGifSlideshow(state);
               return;
             }
           }
 
-          // Imagen estática (por ejemplo PNG): detener cualquier GIF anterior y mostrar sólo ésta.
           stopGifSlideshow();
-          const staticSource = chosen.currentSrc || chosen.src || chosen.dataset.postSrc;
+          const src = chosen.currentSrc || chosen.src || chosen.dataset.postSrc;
           prepareSingleImageViewer(
-            { src: staticSource, currentSrc: staticSource, alt: chosen.alt },
-            `${chosen.alt || 'Imagen de Posts'} ampliada`
+            { src, currentSrc: src, alt: chosen.alt },
+            (chosen.alt || 'Imagen de Posts') + ' ampliada'
           );
           avatarViewer.classList.add('is-post-random-view');
         }
@@ -2085,13 +2079,17 @@
           state.image.src = state.source;
         }
         document.querySelectorAll('#posts-page .image-post-button').forEach(button => {
-          button.addEventListener('click', event => {
+          button.addEventListener('click', async event => {
             const image = button.querySelector('img');
-            const state = postGifStates.get(image);
-            if (state) {
-              currentRandomPostImage = image;
-              event.stopImmediatePropagation();
-              startGifSlideshow(state);
+            if (!image || !image.alt.trim().toLowerCase().startsWith('gif')) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            currentRandomPostImage = image;
+            const state = await preparePostImage(image);
+            if (state && state.ready) startGifSlideshow(state);
+            else {
+              const src = image.currentSrc || image.src || image.dataset.postSrc;
+              prepareSingleImageViewer({ src, currentSrc: src, alt: image.alt }, 'GIF ampliado');
               avatarViewer.classList.add('is-post-random-view');
             }
           }, true);
