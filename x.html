@@ -95,6 +95,9 @@
       #profile-images-page { scroll-snap-type: y mandatory; scroll-padding-top: 53px; overscroll-behavior-y: contain; }
       #profile-images-page .image-post { display: grid; place-items: center; height: calc(100dvh - 53px); padding: 0; border: 0; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
       #profile-images-page .image-post-button { width: min(100%, calc((100dvh - 53px) * 9 / 16)); aspect-ratio: 9 / 16; overflow: hidden; }
+      #replies-page .image-post-button,
+      #replies-page .image-post-button img { pointer-events: none !important; cursor: default !important; }
+      #replies-page .image-post-button { user-select: none; -webkit-user-select: none; }
       #profile-images-page .image-post-button img { width: 100%; height: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
       #profile-images-page .image-post + .image-post { position: relative; }
       #profile-images-page .image-post + .image-post::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: #373B3E; pointer-events: none; }
@@ -174,9 +177,9 @@
       .avatar-viewer.is-open.is-post-random-view #posts-random-next,
       .avatar-viewer.is-open.is-profile-random-view #posts-random-next { display: grid; }
       .avatar-viewer.is-open.is-profile-image-link-view #pinned-link-button {
-        display: grid;
+        display: grid !important;
         bottom: calc(max(16px, env(safe-area-inset-bottom)) + 72px);
-        background: rgba(0, 190, 95, .88);
+        background: rgba(0, 190, 95, .88) !important;
         border-color: rgba(255, 255, 255, .2);
       }
       #posts-random-next:active { background: rgba(255,255,255,.12); }
@@ -701,7 +704,7 @@
       <!--RESPUESTAS-->
       <section id="replies-page" class="tab-page" aria-label="Respuestas" aria-hidden="true">
         <header class="tab-page-header">
-          <button class="tab-page-back" type="button" aria-label="Volver al perfil"><i class="fa-solid fa-arrow-left" style="color: rgb(255, 255, 255);"></i></button>
+          <button class="tab-page-back" type="button" aria-label="Volver al perfil"><i class="fa-solid fa-arrow-left" style="color: rgb(255, 255, 255);"></i></div>
           <h2>Respuestas</h2>
         </header>
         <div class="image-feed" aria-label="Publicaciones de Respuestas">
@@ -717,34 +720,34 @@
             </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1VLf7Iw6vJ8Vv4yeKbDhIP1d-jbsOpYrx&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1VLf7Iw6vJ8Vv4yeKbDhIP1d-jbsOpYrx';" alt="Imagen de Respuestas" loading="eager">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1jv7S5RViQoMXtaEpfADX_x-aNFqbHJiA&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1jv7S5RViQoMXtaEpfADX_x-aNFqbHJiA';" alt="Imagen de Respuestas" loading="eager">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1Do9TIkqFdkDYQsyBJBQ1NmHam3So2lLJ&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1Do9TIkqFdkDYQsyBJBQ1NmHam3So2lLJ';" alt="Imagen de Respuestas" loading="eager">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1RN8Ob2NIwPjMXmoGpxMGeGFz5BWb81bu&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1RN8Ob2NIwPjMXmoGpxMGeGFz5BWb81bu';" alt="Imagen de Respuestas" loading="eager">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1hOIC0zorvzMNEHD_Vr4sB4iNsM11IKP1&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1hOIC0zorvzMNEHD_Vr4sB4iNsM11IKP1';" alt="Imagen de Respuestas" loading="eager">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1Oi7t4qSnTqbRLmU9ee9KSDKakikSmNsF&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1Oi7t4qSnTqbRLmU9ee9KSDKakikSmNsF=s2400';" alt="Imagen de Respuestas" loading="eager">
-            </button>
+            </div>
           </article>
           <article class="image-post response-separator">
             <div class="image-post-button" aria-label="Separador de imágenes">
@@ -753,64 +756,64 @@
           </article>
 
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1YMfaDqWqu7K-2_llMbQ_vjXezwfIE-3Z&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1YMfaDqWqu7K-2_llMbQ_vjXezwfIE-3Z=s2400';" alt="r059" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1wHRdv2xPuRuCqEdt4RVHSoA1R9CVmSLe&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1wHRdv2xPuRuCqEdt4RVHSoA1R9CVmSLe=s2400';" alt="r058" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1XMrWlQdyw-yVRmIEcOicmfI5Jx_coili&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1XMrWlQdyw-yVRmIEcOicmfI5Jx_coili=s2400';" alt="r057" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1g37tbcb-Ff_B7UcXhudiXp1C84kzxc5I&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1g37tbcb-Ff_B7UcXhudiXp1C84kzxc5I=s2400';" alt="r056" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1PKs64f0y6kj0jvU9e0Hprz383-NCtf0E&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1PKs64f0y6kj0jvU9e0Hprz383-NCtf0E=s2400';" alt="r055" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1XDAsMbSSx9essvftBC2vdYbY1m4mBfvv&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1XDAsMbSSx9essvftBC2vdYbY1m4mBfvv=s2400';" alt="r054" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1H3U5dTEL-Cq3ZqMxG0np7pMEO6Sb27xs&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1H3U5dTEL-Cq3ZqMxG0np7pMEO6Sb27xs=s2400';" alt="r053" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1szOYqB-5p5UFW_2MJEqp2xjIWLME0WhY&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1szOYqB-5p5UFW_2MJEqp2xjIWLME0WhY=s2400';" alt="r052" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1ztWV5v3eUweqK0kaNAt4j7SJ5pnHl7Q2&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1ztWV5v3eUweqK0kaNAt4j7SJ5pnHl7Q2=s2400';" alt="r051" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1NjHU5oKdlfspzfHet9J61drGh-3qXuZG&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1NjHU5oKdlfspzfHet9J61drGh-3qXuZG=s2400';" alt="r050" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1RcDYdYF7U3Bgq6rPqD-_Sy7ro0zGWNQa&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1RcDYdYF7U3Bgq6rPqD-_Sy7ro0zGWNQa=s2400';" alt="r049" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1yR0KmPKx_wlHfyAYamEcS373Vk7vgvq3&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1yR0KmPKx_wlHfyAYamEcS373Vk7vgvq3=s2400';" alt="r048" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post response-separator">
             <div class="image-post-button" aria-label="Separador de imágenes">
@@ -818,74 +821,74 @@
             </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1hZq9T63KoLF4cIDUlH0rHxl2KsfrFIum&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1hZq9T63KoLF4cIDUlH0rHxl2KsfrFIum=s2400';" alt="r047" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1HuMRKchrO0lPeaFvWwI3uB6-WIIUbTWT&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1HuMRKchrO0lPeaFvWwI3uB6-WIIUbTWT=s2400';" alt="r046" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1PVJkj-sz481LKyjEPwZRpTpmC9ZWVphO&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1PVJkj-sz481LKyjEPwZRpTpmC9ZWVphO=s2400';" alt="r045" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=14hTUnfxPSGmD9dX-miHnym0fGG0eVxXm&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/14hTUnfxPSGmD9dX-miHnym0fGG0eVxXm=s2400';" alt="r044" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1hVj8Y9qWwshxh-2n6R3CadjT6QcVFsdF&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1hVj8Y9qWwshxh-2n6R3CadjT6QcVFsdF=s2400';" alt="r043" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1iCX3TODzmo2ZGSsKzoXWMiCXvI_g70vg&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1iCX3TODzmo2ZGSsKzoXWMiCXvI_g70vg=s2400';" alt="r042" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1IwG8N6F9NAT3pIBDoqjIDYHlRMSgZbjP&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1IwG8N6F9NAT3pIBDoqjIDYHlRMSgZbjP=s2400';" alt="r041" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1aRczKrf0V-Cm_1RT7aHI_vDAs8WY46su&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1aRczKrf0V-Cm_1RT7aHI_vDAs8WY46su=s2400';" alt="r040" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1N9-oW7ynRQTVbD219ddpvsUy0CA5ft_c&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1N9-oW7ynRQTVbD219ddpvsUy0CA5ft_c=s2400';" alt="r039" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1BVErFj5DzSCVr3ESAMc6gtRuwPNS1sVJ&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1BVErFj5DzSCVr3ESAMc6gtRuwPNS1sVJ=s2400';" alt="r038" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=11ntqEeeZFJcQv385BYAnjyRe2nmq8blT&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/11ntqEeeZFJcQv385BYAnjyRe2nmq8blT=s2400';" alt="r037" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1jcc0Wup-diR-obBIBNjSpuMUO_yaQ50P&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1jcc0Wup-diR-obBIBNjSpuMUO_yaQ50P=s2400';" alt="r036" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1JwI0KOOsLif9y7NGInHuxtt-b7VvsEz5&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1JwI0KOOsLif9y7NGInHuxtt-b7VvsEz5=s2400';" alt="r035" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=10A-v-2PThCYg6rMizMidfGK41H5xAYvG&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/10A-v-2PThCYg6rMizMidfGK41H5xAYvG=s2400';" alt="r034" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post response-separator">
             <div class="image-post-button" aria-label="Separador de imágenes">
@@ -893,14 +896,14 @@
             </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1eObQC3AhaDxJ8Cpp9nrE3HXfA_xeMc3Q&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1eObQC3AhaDxJ8Cpp9nrE3HXfA_xeMc3Q=s2400';" alt="r033" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=18asUoG9Y9HnLy3LoaLWvYhtIE6WZ8ARe&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/18asUoG9Y9HnLy3LoaLWvYhtIE6WZ8ARe=s2400';" alt="r032" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post response-separator">
             <div class="image-post-button" aria-label="Separador de imágenes">
@@ -908,9 +911,9 @@
             </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1TAovk2HelboD8aN056Ff_MenIU5hr_gE&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1TAovk2HelboD8aN056Ff_MenIU5hr_gE=s2400';" alt="r031" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post response-separator">
             <div class="image-post-button" aria-label="Separador de imágenes">
@@ -918,9 +921,9 @@
             </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1ytunp5Fr9OcSWcrfqvm_aHwbfXuUtpQV&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1ytunp5Fr9OcSWcrfqvm_aHwbfXuUtpQV=s2400';" alt="r030" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post response-separator">
             <div class="image-post-button" aria-label="Separador de imágenes">
@@ -928,9 +931,9 @@
             </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1xrvT7HLs2lzf06J08j2MU3qLwxrn-cSP&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1xrvT7HLs2lzf06J08j2MU3qLwxrn-cSP=s2400';" alt="r029" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post response-separator">
             <div class="image-post-button" aria-label="Separador de imágenes">
@@ -938,24 +941,24 @@
             </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1biTnqxj6ILIIxatnf0G9QyUz_F3rgxXe&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1biTnqxj6ILIIxatnf0G9QyUz_F3rgxXe=s2400';" alt="r028" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=17iwtLVdQ8N8zVrgsG9vcz0rWyHDEBd5o&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/17iwtLVdQ8N8zVrgsG9vcz0rWyHDEBd5o=s2400';" alt="r027" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1od2rANzsLgrE5dQGtkxfX-ilh89Sd0Lr&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1od2rANzsLgrE5dQGtkxfX-ilh89Sd0Lr=s2400';" alt="r026" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1xxf66_uy3QPtsfVOPG0nwahuwWSqo67C&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1xxf66_uy3QPtsfVOPG0nwahuwWSqo67C=s2400';" alt="r025" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post response-separator">
             <div class="image-post-button" aria-label="Separador de imágenes">
@@ -963,44 +966,44 @@
             </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1VmtaUFm8RDAiCS-1WCyUeqChoM3woVyq&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1VmtaUFm8RDAiCS-1WCyUeqChoM3woVyq=s2400';" alt="r024" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1WP2PPdRfv66w9hHbgq6sLvFtrROA2Mw8&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1WP2PPdRfv66w9hHbgq6sLvFtrROA2Mw8=s2400';" alt="r023" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1ubN6Or3_NmbtOQGba-06CCURv17mAz7b&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1ubN6Or3_NmbtOQGba-06CCURv17mAz7b=s2400';" alt="r022" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1Z9je0fT2DdzVNb9vosJtS2wkecrUJkV8&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1Z9je0fT2DdzVNb9vosJtS2wkecrUJkV8=s2400';" alt="r021" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1Ugoxkc7IxopbezwdKWYa9p7fsKuFvz0y&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1Ugoxkc7IxopbezwdKWYa9p7fsKuFvz0y=s2400';" alt="r020" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1CIOq0o0F_X26qxo3ZexJ2pFoUPKhs_Bj&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1CIOq0o0F_X26qxo3ZexJ2pFoUPKhs_Bj=s2400';" alt="r019" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1O57RhLvflgDMqjwBir2-0R-qsTqnL0f2&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1O57RhLvflgDMqjwBir2-0R-qsTqnL0f2=s2400';" alt="r018" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1NXynV4rH5NT3YsvsBITgRTnGDaTQcw7z&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1NXynV4rH5NT3YsvsBITgRTnGDaTQcw7z=s2400';" alt="r017" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post response-separator">
             <div class="image-post-button" aria-label="Separador de imágenes">
@@ -1008,44 +1011,44 @@
             </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1mcqQ5wdrpb90DzEuzLmRItobLnIPXpX7&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1mcqQ5wdrpb90DzEuzLmRItobLnIPXpX7=s2400';" alt="r016" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1P-no9GLyF60KYlKLrIR3SiNshAZfQs0I&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1P-no9GLyF60KYlKLrIR3SiNshAZfQs0I=s2400';" alt="r015" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1-6J0PM4dj4FAd8rXPOhkBqtAPL8ynQ0o&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1-6J0PM4dj4FAd8rXPOhkBqtAPL8ynQ0o=s2400';" alt="r014" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=157xR8iN2o5frf6ZuzfcWfMiQHcIMdzrO&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/157xR8iN2o5frf6ZuzfcWfMiQHcIMdzrO=s2400';" alt="r013" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1yD5hITPg3VdgROsoaxrftI_rFleh2kda&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1yD5hITPg3VdgROsoaxrftI_rFleh2kda=s2400';" alt="r012" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1uVK1Qf7ii650kC_V-RnL2EKAN-9Q5UdH&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1uVK1Qf7ii650kC_V-RnL2EKAN-9Q5UdH=s2400';" alt="r011" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1sWNraYC2Ifm6Us8lLFKmtRcK1YhXUYFm&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1sWNraYC2Ifm6Us8lLFKmtRcK1YhXUYFm=s2400';" alt="r010" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1Q2vngVyGr2LmvccL3xiLJfnxj4DPS9Cw&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1Q2vngVyGr2LmvccL3xiLJfnxj4DPS9Cw=s2400';" alt="r009" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post response-separator">
             <div class="image-post-button" aria-label="Separador de imágenes">
@@ -1053,19 +1056,19 @@
             </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1sXiS5HAiMtMqEsTUb09gsK5nJuOTHpWl&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1sXiS5HAiMtMqEsTUb09gsK5nJuOTHpWl=s2400';" alt="r008" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1DP3PfuA1_gk1ylOYL8jiz7mqZlL4agFq&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1DP3PfuA1_gk1ylOYL8jiz7mqZlL4agFq=s2400';" alt="r007" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1_wrmTe6XSiQrt4E0aDsVjJ1zA4suc4UZ&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1_wrmTe6XSiQrt4E0aDsVjJ1zA4suc4UZ=s2400';" alt="r006" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post response-separator">
             <div class="image-post-button" aria-label="Separador de imágenes">
@@ -1073,29 +1076,29 @@
             </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1qDZ03WYhZMV0hEW41jS6I4IRc6TyqnaM&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1qDZ03WYhZMV0hEW41jS6I4IRc6TyqnaM=s2400';" alt="r005" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1_mm7hmCnSSnFHWPUfgGguJr16Bb6UPKm&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1_mm7hmCnSSnFHWPUfgGguJr16Bb6UPKm=s2400';" alt="r004" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1ElXIlUiwF_kftIaLV9LWhTIkmXjflcCm&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1ElXIlUiwF_kftIaLV9LWhTIkmXjflcCm=s2400';" alt="r003" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=15wRWglnQyDT33bv-5wdC3MGmorAMsEac&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/15wRWglnQyDT33bv-5wdC3MGmorAMsEac=s2400';" alt="r002" loading="lazy">
-            </button>
+            </div>
           </article>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+            <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1nbp_ahqzrMX6xRH70Y-FNb0xoX2Zygla&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1nbp_ahqzrMX6xRH70Y-FNb0xoX2Zygla=s2400';" alt="r001" loading="lazy">
-            </button>
+            </div>
           </article>
         </div>
       </section>
@@ -2116,9 +2119,11 @@
           // Cada imagen puede declarar su propia URL en el contenedor, en data-link-url.
           const imageContainer = chosen.closest('.image-post');
           const imageLinkUrl = imageContainer?.dataset.linkUrl?.trim();
+          const isGifImage = chosen.alt.trim().toLowerCase().startsWith('gif') ||
+            /\.gif(?:$|[?#])/i.test(chosen.currentSrc || chosen.src || chosen.dataset.postSrc || '');
           pinnedLinkButton.removeAttribute('href');
           pinnedLinkButton.hidden = true;
-          if (imageLinkUrl) {
+          if (imageLinkUrl && !isGifImage) {
             pinnedLinkButton.href = imageLinkUrl;
             pinnedLinkButton.hidden = false;
             avatarViewer.classList.add('is-profile-image-link-view');
@@ -2183,9 +2188,21 @@
           avatarViewer.classList.add('is-profile-random-view');
             }
 
-            avatarViewer.classList.remove('is-project-link-view', 'is-pinned-extra-view');
+            avatarViewer.classList.remove('is-project-link-view', 'is-pinned-extra-view', 'is-profile-image-link-view');
             pinnedLinkButton.removeAttribute('href');
             pinnedLinkButton.hidden = true;
+
+            if (image.closest('#profile-images-page')) {
+              const imageContainer = image.closest('.image-post');
+              const imageLinkUrl = imageContainer?.dataset.linkUrl?.trim();
+              const isGifImage = image.alt.trim().toLowerCase().startsWith('gif') ||
+                /\.gif(?:$|[?#])/i.test(image.currentSrc || image.src || image.dataset.postSrc || '');
+              if (imageLinkUrl && !isGifImage) {
+                pinnedLinkButton.href = imageLinkUrl;
+                pinnedLinkButton.hidden = false;
+                avatarViewer.classList.add('is-profile-image-link-view');
+              }
+            }
 
             if (isProjectImage) {
               pinnedLinkButton.href = 'https://intellysis-dev.github.io/inmotion1.github.io/index.html';
