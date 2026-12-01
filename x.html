@@ -171,7 +171,8 @@
       .avatar-viewer.is-open.is-post-random-view #gif-next { display: none !important; }
       #gif-next:disabled { opacity: .6; cursor: wait; }
       #posts-random-next { position: absolute; z-index: 2147483647; right: max(16px, env(safe-area-inset-right)); left: auto; bottom: max(16px, env(safe-area-inset-bottom)); display: none; place-items: center; width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; color: #fff; background: rgba(29,161,242,.25); box-shadow: 0 4px 14px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); font-size: 24px; cursor: pointer; }
-      .avatar-viewer.is-open.is-post-random-view #posts-random-next { display: grid; }
+      .avatar-viewer.is-open.is-post-random-view #posts-random-next,
+      .avatar-viewer.is-open.is-profile-random-view #posts-random-next { display: grid; }
       #posts-random-next:active { background: rgba(255,255,255,.12); }
       #posts-random-next:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
@@ -223,8 +224,14 @@
       .pinned-image-separator { width: 100vw; height: 1px; background: rgba(255,255,255,0.35); margin: 0; position: relative; left: 50%; transform: translateX(-50%); }
     
       @keyframes postsTabHint {
-        0%, 3%, 6%, 9%, 12%, 15%, 18%, 100% { color: #ffffff; }
-        1.5%, 4.5%, 7.5%, 10.5%, 13.5%, 16.5% { color: #ff2020; }
+        0%, 3%, 6%, 9%, 12%, 15%, 18%, 100% {
+          color: #ffffff;
+          text-shadow: 0 0 0 rgba(65, 165, 255, 0);
+        }
+        1.5%, 4.5%, 7.5%, 10.5%, 13.5%, 16.5% {
+          color: #eaf6ff;
+          text-shadow: 0 0 5px rgba(65, 165, 255, .55), 0 0 10px rgba(65, 165, 255, .22);
+        }
       }
       .tab[data-tab-page="posts-page"] {
         color: #ffffff !important;
@@ -310,52 +317,52 @@
         <div class="image-feed" aria-label="Imágenes de Posts, de la más reciente a la más antigua">
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1gCmrFcXzPxoEQsf1MuSGgnCNt15HP6qa&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1gCmrFcXzPxoEQsf1MuSGgnCNt15HP6qa=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1gCmrFcXzPxoEQsf1MuSGgnCNt15HP6qa&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1gCmrFcXzPxoEQsf1MuSGgnCNt15HP6qa" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1tYRDvdmNsMOBKXr5_LaG-VT_8H9irdPE&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1tYRDvdmNsMOBKXr5_LaG-VT_8H9irdPE=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1tYRDvdmNsMOBKXr5_LaG-VT_8H9irdPE&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1tYRDvdmNsMOBKXr5_LaG-VT_8H9irdPE" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1WajTHCKuGGqAiefhhFh1LhVbTpHF2acl&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1WajTHCKuGGqAiefhhFh1LhVbTpHF2acl=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1WajTHCKuGGqAiefhhFh1LhVbTpHF2acl&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1WajTHCKuGGqAiefhhFh1LhVbTpHF2acl" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1hu9xt9P9bLGbySqnJyRd1NY44j0ctDsx&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1hu9xt9P9bLGbySqnJyRd1NY44j0ctDsx=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1hu9xt9P9bLGbySqnJyRd1NY44j0ctDsx&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1hu9xt9P9bLGbySqnJyRd1NY44j0ctDsx" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1ER924iQmjB4dmpO8aDCRGTG6KNbRNPaG&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1ER924iQmjB4dmpO8aDCRGTG6KNbRNPaG=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1ER924iQmjB4dmpO8aDCRGTG6KNbRNPaG&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1ER924iQmjB4dmpO8aDCRGTG6KNbRNPaG" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1xXPIdfXRuq3N5Q2t1WpApGhCjw-0ygXQ&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1xXPIdfXRuq3N5Q2t1WpApGhCjw-0ygXQ=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1xXPIdfXRuq3N5Q2t1WpApGhCjw-0ygXQ&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1xXPIdfXRuq3N5Q2t1WpApGhCjw-0ygXQ" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=16yWfBCqL7bKqLeS8nUnkNWgNT4aG4LD0&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/16yWfBCqL7bKqLeS8nUnkNWgNT4aG4LD0=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=16yWfBCqL7bKqLeS8nUnkNWgNT4aG4LD0&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=16yWfBCqL7bKqLeS8nUnkNWgNT4aG4LD0" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1vo-DwnKx4Zb5gWyBEM_LTOFLO7g71VFx&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1vo-DwnKx4Zb5gWyBEM_LTOFLO7g71VFx=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1vo-DwnKx4Zb5gWyBEM_LTOFLO7g71VFx&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1vo-DwnKx4Zb5gWyBEM_LTOFLO7g71VFx" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1_X-h8PIzIu9CNdrgItw55sXcBtgOpf60&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1_X-h8PIzIu9CNdrgItw55sXcBtgOpf60=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1_X-h8PIzIu9CNdrgItw55sXcBtgOpf60&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1_X-h8PIzIu9CNdrgItw55sXcBtgOpf60" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1bSPn7nT0vb0z0tVhzPerYZO3BnM_Zf3M&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1bSPn7nT0vb0z0tVhzPerYZO3BnM_Zf3M=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1bSPn7nT0vb0z0tVhzPerYZO3BnM_Zf3M&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1bSPn7nT0vb0z0tVhzPerYZO3BnM_Zf3M" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
@@ -505,52 +512,52 @@
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1V-NovUT4oBBebtHw-X_Dl56P6xSwiZQ9&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1V-NovUT4oBBebtHw-X_Dl56P6xSwiZQ9=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1V-NovUT4oBBebtHw-X_Dl56P6xSwiZQ9&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1V-NovUT4oBBebtHw-X_Dl56P6xSwiZQ9" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1UGNFxp-YyNCnz91CmNyp7QiM8kkdiDuh&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1UGNFxp-YyNCnz91CmNyp7QiM8kkdiDuh=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1UGNFxp-YyNCnz91CmNyp7QiM8kkdiDuh&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1UGNFxp-YyNCnz91CmNyp7QiM8kkdiDuh" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1KpELuRYG5KW4WCOKINuow7yDPsQ9m4IR&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1KpELuRYG5KW4WCOKINuow7yDPsQ9m4IR=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1KpELuRYG5KW4WCOKINuow7yDPsQ9m4IR&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1KpELuRYG5KW4WCOKINuow7yDPsQ9m4IR" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1wJGcm3YGf1O7ZGBO97BJmex8nYpGzCv5&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1wJGcm3YGf1O7ZGBO97BJmex8nYpGzCv5=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1wJGcm3YGf1O7ZGBO97BJmex8nYpGzCv5&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1wJGcm3YGf1O7ZGBO97BJmex8nYpGzCv5" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=19q513ywET581vtQSuRvK8IIAC5n4ES9L&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/19q513ywET581vtQSuRvK8IIAC5n4ES9L=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=19q513ywET581vtQSuRvK8IIAC5n4ES9L&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=19q513ywET581vtQSuRvK8IIAC5n4ES9L" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1wnEH9FJ6cDKMoEp31GPuIbiOi2gI-_O6&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1wnEH9FJ6cDKMoEp31GPuIbiOi2gI-_O6=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1wnEH9FJ6cDKMoEp31GPuIbiOi2gI-_O6&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1wnEH9FJ6cDKMoEp31GPuIbiOi2gI-_O6" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1flLxn32CrDkupkY1Nqktxj7x24Nbg7Jy&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1flLxn32CrDkupkY1Nqktxj7x24Nbg7Jy=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1flLxn32CrDkupkY1Nqktxj7x24Nbg7Jy&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1flLxn32CrDkupkY1Nqktxj7x24Nbg7Jy" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1sOzoCzN8qpeMVYTRMSEe_6bJr-6gAEWl&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1sOzoCzN8qpeMVYTRMSEe_6bJr-6gAEWl=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1sOzoCzN8qpeMVYTRMSEe_6bJr-6gAEWl&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1sOzoCzN8qpeMVYTRMSEe_6bJr-6gAEWl" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=19gPQ2yDFEH6pzQeRC5nTKq8wTLF4RPE_&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/19gPQ2yDFEH6pzQeRC5nTKq8wTLF4RPE_=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=19gPQ2yDFEH6pzQeRC5nTKq8wTLF4RPE_&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=19gPQ2yDFEH6pzQeRC5nTKq8wTLF4RPE_" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
             <button class="image-post-button" data-post-view="single" type="button" aria-label="Ampliar imagen del Post">
-              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1dePC1JCgPORXq0tG2yWQv9b-t789El_L&amp;sz=w1600" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1dePC1JCgPORXq0tG2yWQv9b-t789El_L=s1600';" alt="gif" loading="lazy">
+              <img draggable="false" data-post-src="https://drive.google.com/thumbnail?id=1dePC1JCgPORXq0tG2yWQv9b-t789El_L&amp;sz=w1600" data-gif-src="https://drive.google.com/uc?export=view&id=1dePC1JCgPORXq0tG2yWQv9b-t789El_L" alt="gif" loading="lazy">
             </button>
           </article>
           <article class="image-post">
@@ -1755,7 +1762,7 @@
             avatarViewer.classList.remove(
               'is-book-view', 'is-emoji-view', 'is-pinned-link-view',
               'is-pinned-extra-view', 'is-post', 'is-feed-image',
-              'is-profile-view', 'is-gif-view', 'is-post-random-view'
+              'is-profile-view', 'is-gif-view', 'is-post-random-view', 'is-profile-random-view'
             );
           };
           const onFadeEnd = event => {
@@ -1907,7 +1914,7 @@
           currentViewerGif = state;
           viewerImage.removeAttribute('src');
           viewerImage.alt = state.image.alt + ' ampliada';
-          viewerImage.src = state.source;
+          viewerImage.src = state.originalSource || state.source;
           viewerImage2.removeAttribute('src');
           viewerImage3.removeAttribute('src');
           viewerImage2.style.display = 'none';
@@ -1967,74 +1974,55 @@
           else showRandomPostImage();
         }
         const postGifStates = new Map();
-        async function preparePostImage(image) {
+        async function preparePostImage(image, loadOriginal = false) {
           const existing = postGifStates.get(image);
-          if (existing) {
-            if (existing.loadingPromise) await existing.loadingPromise;
-            return existing;
-          }
-          if (image.dataset.postPreparing === 'true') {
-            return new Promise(resolve => {
-              const wait = () => {
-                const state = postGifStates.get(image);
-                if (state && state.ready) resolve(state);
-                else if (image.dataset.postPreparing !== 'true') resolve(state || null);
-                else requestAnimationFrame(wait);
-              };
-              wait();
-            });
+          if (!loadOriginal) {
+            // Sólo se prepara la miniatura estática. El navegador no recibe aún el GIF original.
+            if (!image.getAttribute('src') && image.dataset.postSrc) image.src = image.dataset.postSrc;
+            return existing || null;
           }
 
-          image.dataset.postPreparing = 'true';
-          image.loading = 'eager';
-          const source = image.dataset.postSrc || image.src;
-          const fallback = (image.getAttribute('onerror') || '').match(/this.src='([^']+)'/);
-          const driveId = source.match(/[?&]id=([^&]+)/);
-          const candidates = [...new Set([
-            driveId ? 'https://lh3.googleusercontent.com/d/' + driveId[1] + '=s1600' : null,
-            fallback && fallback[1],
-            source
-          ].filter(Boolean))];
-          const isGif = image.alt.trim().toLowerCase().startsWith('gif');
+          if (existing && existing.originalReady) return existing;
+          if (existing && existing.originalPromise) return existing.originalPromise;
 
-          if (!isGif) {
-            image.src = source;
-            image.dataset.postPreparing = 'false';
-            return null;
-          }
+          const originalSource = image.dataset.gifSrc;
+          const previewSource = image.dataset.postSrc || image.currentSrc || image.src;
+          if (!originalSource) return null;
 
           const button = image.closest('.image-post-button');
-          button.classList.add('gif-paused');
-          button.setAttribute('aria-label', 'Ampliar GIF');
-          const state = { image, button, source: candidates[0], ready: false, loadingPromise: null };
+          const state = existing || {
+            image, button, previewSource, originalSource,
+            ready: false, originalReady: false, originalPromise: null, source: originalSource
+          };
           postGifStates.set(image, state);
 
-          state.loadingPromise = new Promise(resolve => {
-            let index = 0;
+          state.originalPromise = new Promise(resolve => {
             const probe = new Image();
-            const tryNext = () => {
-              if (index >= candidates.length) {
-                image.dataset.postPreparing = 'false';
-                resolve(state);
-                return;
-              }
-              state.source = candidates[index++];
-              probe.onload = () => {
+            probe.onload = () => {
+              state.ready = true;
+              state.originalReady = true;
+              state.source = originalSource;
+              resolve(state);
+            };
+            probe.onerror = () => {
+              // Segundo endpoint directo, útil cuando Drive redirige el endpoint view.
+              const fallback = `https://drive.google.com/uc?export=download&id=${image.dataset.gifSrc.split('id=')[1]}`;
+              const retry = new Image();
+              retry.onload = () => {
                 state.ready = true;
-                image.removeAttribute('onerror');
-                image.src = state.source;
-                image.dataset.postPreparing = 'false';
+                state.originalReady = true;
+                state.source = fallback;
                 resolve(state);
               };
-              probe.onerror = tryNext;
-              probe.src = state.source;
+              retry.onerror = () => resolve(null);
+              retry.src = fallback;
             };
-            tryNext();
+            probe.src = originalSource;
           });
-          await state.loadingPromise;
-          return state;
+          const result = await state.originalPromise;
+          state.originalPromise = null;
+          return result;
         }
-
         const postsRandomNextButton = document.querySelector('#posts-random-next');
         let currentRandomPostImage = null;
         async function showRandomPostImage() {
@@ -2046,8 +2034,8 @@
           currentRandomPostImage = chosen;
 
           if (chosen.alt.trim().toLowerCase().startsWith('gif')) {
-            const state = await preparePostImage(chosen);
-            if (state && state.ready) {
+            const state = await preparePostImage(chosen, true);
+            if (state && state.originalReady) {
               startGifSlideshow(state);
               return;
             }
@@ -2063,8 +2051,25 @@
         }
         postsRandomNextButton.addEventListener('click', event => {
           event.stopPropagation();
-          showRandomPostImage().catch(error => console.warn('No se pudo cambiar la imagen de Posts:', error));
+          if (avatarViewer.classList.contains('is-profile-random-view')) {
+            showRandomProfileImage();
+          } else if (avatarViewer.classList.contains('is-post-random-view')) {
+            showRandomPostImage().catch(error => console.warn('No se pudo cambiar la imagen de Posts:', error));
+          }
         });
+        let currentRandomProfileImage = null;
+        function showRandomProfileImage() {
+          const candidates = [...document.querySelectorAll('#profile-images-page .image-post-button img')];
+          if (!candidates.length) return;
+          const available = candidates.filter(image => image !== currentRandomProfileImage);
+          const pool = available.length ? available : candidates;
+          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          currentRandomProfileImage = chosen;
+          stopGifSlideshow();
+          prepareSingleImageViewer(chosen, `${chosen.alt || 'Imagen de Perfil'} ampliada`);
+          avatarViewer.classList.remove('is-post-random-view');
+          avatarViewer.classList.add('is-profile-random-view');
+        }
         function playPostGif(state) {
           if (!state.ready) return;
           for (const other of postGifStates.values()) {
@@ -2085,8 +2090,8 @@
             event.preventDefault();
             event.stopImmediatePropagation();
             currentRandomPostImage = image;
-            const state = await preparePostImage(image);
-            if (state && state.ready) startGifSlideshow(state);
+            const state = await preparePostImage(image, true);
+            if (state && state.originalReady) startGifSlideshow(state);
             else {
               const src = image.currentSrc || image.src || image.dataset.postSrc;
               prepareSingleImageViewer({ src, currentSrc: src, alt: image.alt }, 'GIF ampliado');
@@ -2096,7 +2101,11 @@
         });
         const postImageObserver = new IntersectionObserver(entries => {
           entries.forEach(entry => {
-            if (entry.isIntersecting) { preparePostImage(entry.target.querySelector('img')); postImageObserver.unobserve(entry.target); }
+            if (entry.isIntersecting) {
+              const image = entry.target.querySelector('img');
+              if (image && image.dataset.postSrc && !image.getAttribute('src')) image.src = image.dataset.postSrc;
+              postImageObserver.unobserve(entry.target);
+            }
           });
         }, { root: document.querySelector('#posts-page'), rootMargin: '500px' });
         document.querySelectorAll('#posts-page img[data-post-src]').forEach(image => postImageObserver.observe(image.closest('.image-post')));
@@ -2108,10 +2117,15 @@
             ].some(id => (image.currentSrc || image.src).includes(id));
 
             prepareSingleImageViewer(image, `${image.alt || 'Imagen'} ampliada`);
+            avatarViewer.classList.remove('is-post-random-view', 'is-profile-random-view');
             if (image.closest('#posts-page')) {
               currentRandomPostImage = image;
               avatarViewer.classList.add('is-post-random-view');
+            } else if (image.closest('#profile-images-page')) {
+              currentRandomProfileImage = image;
+              avatarViewer.classList.add('is-profile-random-view');
             }
+
             avatarViewer.classList.remove('is-project-link-view', 'is-pinned-extra-view');
             pinnedLinkButton.removeAttribute('href');
             pinnedLinkButton.hidden = true;
