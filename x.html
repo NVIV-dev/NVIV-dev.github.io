@@ -1299,7 +1299,7 @@
           }
         }
         connectDeviceBattery();
-        const deviceTimeFormatter = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', hour12: false, hourCycle: 'h23' });
+        const deviceTimeFormatter = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', hour12: true, hourCycle: 'h12' });
         const shortWeekdays = ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'];
         const shortMonths = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
         function formatCompactDeviceDate(date) {
@@ -2026,30 +2026,52 @@
         }
         const postsRandomNextButton = document.querySelector('#posts-random-next');
         let currentRandomPostImage = null;
-        async function showRandomPostImage() {
+        function preloadNextRandomImage(candidates, currentImage, isPosts = false) {
+          const next = candidates.find(image => image !== currentImage);
+          if (!next) return;
+          const source = isPosts && next.dataset.postSrc
+            ? next.dataset.postSrc
+            : (next.currentSrc || next.src || next.dataset.postSrc);
+          if (!source) return;
+          const preload = new Image();
+          preload.decoding = 'async';
+          preload.src = source;
+        }
+        function showRandomPostImage() {
           const candidates = [...document.querySelectorAll('#posts-page .image-post-button img')].filter(image => image.closest('#posts-page'));
           if (!candidates.length) return;
           const available = candidates.filter(image => image !== currentRandomPostImage);
           const pool = available.length ? available : candidates;
           const chosen = pool[Math.floor(Math.random() * pool.length)];
           currentRandomPostImage = chosen;
+          preloadNextRandomImage(candidates, chosen, true);
 
-          if (chosen.alt.trim().toLowerCase().startsWith('gif')) {
-            const state = await preparePostImage(chosen, true);
-            if (state && state.originalReady) {
-              startGifSlideshow(state);
-              return;
-            }
-          }
-
+          // Mostrar primero la miniatura disponible: el cambio visual no espera a que Drive entregue el GIF.
           stopGifSlideshow();
-          const src = chosen.currentSrc || chosen.src || chosen.dataset.postSrc;
+          const isGif = chosen.alt.trim().toLowerCase().startsWith('gif');
+          const src = isGif
+            ? (chosen.dataset.postSrc || chosen.currentSrc || chosen.src)
+            : (chosen.currentSrc || chosen.src || chosen.dataset.postSrc);
+
           prepareSingleImageViewer(
             { src, currentSrc: src, alt: chosen.alt },
             (chosen.alt || 'Imagen de Posts') + ' ampliada'
           );
           avatarViewer.classList.remove('is-profile-random-view');
           avatarViewer.classList.add('is-post-random-view');
+
+          // La versión animada se carga en segundo plano y sustituye la miniatura al estar lista.
+          if (isGif) {
+            preparePostImage(chosen, true).then(state => {
+              if (
+                state && state.originalReady &&
+                currentRandomPostImage === chosen &&
+                avatarViewer.classList.contains('is-post-random-view')
+              ) {
+                startGifSlideshow(state);
+              }
+            }).catch(error => console.warn('No se pudo cargar el GIF aleatorio:', error));
+          }
         }
         postsRandomNextButton.addEventListener('click', event => {
           event.preventDefault();
@@ -2062,7 +2084,7 @@
           if (isProfileMode && !isPostsMode) {
             showRandomProfileImage();
           } else if (isPostsMode && !isProfileMode) {
-            showRandomPostImage().catch(error => console.warn('No se pudo cambiar la imagen de Posts:', error));
+            showRandomPostImage();
           }
         });
         let currentRandomProfileImage = null;
@@ -2073,6 +2095,7 @@
           const pool = available.length ? available : candidates;
           const chosen = pool[Math.floor(Math.random() * pool.length)];
           currentRandomProfileImage = chosen;
+          preloadNextRandomImage(candidates, chosen, false);
           stopGifSlideshow();
           prepareSingleImageViewer(chosen, `${chosen.alt || 'Imagen de Perfil'} ampliada`);
           avatarViewer.classList.remove('is-post-random-view');
