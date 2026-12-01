@@ -1851,7 +1851,8 @@
           image.addEventListener('click', () => {
             stopGifSlideshow();
             prepareSingleImageViewer(image, `${image.alt || 'Imagen del Post'} ampliada`);
-            avatarViewer.classList.add('is-post-random-view');
+            avatarViewer.classList.remove('is-profile-random-view');
+          avatarViewer.classList.add('is-post-random-view');
           });
         });
         document.addEventListener('contextmenu', event => {
@@ -2026,7 +2027,7 @@
         const postsRandomNextButton = document.querySelector('#posts-random-next');
         let currentRandomPostImage = null;
         async function showRandomPostImage() {
-          const candidates = [...document.querySelectorAll('#posts-page .image-post-button img')];
+          const candidates = [...document.querySelectorAll('#posts-page .image-post-button img')].filter(image => image.closest('#posts-page'));
           if (!candidates.length) return;
           const available = candidates.filter(image => image !== currentRandomPostImage);
           const pool = available.length ? available : candidates;
@@ -2047,19 +2048,26 @@
             { src, currentSrc: src, alt: chosen.alt },
             (chosen.alt || 'Imagen de Posts') + ' ampliada'
           );
+          avatarViewer.classList.remove('is-profile-random-view');
           avatarViewer.classList.add('is-post-random-view');
         }
         postsRandomNextButton.addEventListener('click', event => {
+          event.preventDefault();
           event.stopPropagation();
-          if (avatarViewer.classList.contains('is-profile-random-view')) {
+
+          // Resolver el ámbito desde la página activa del visor. Nunca mezclar Posts y Perfil.
+          const isProfileMode = avatarViewer.classList.contains('is-profile-random-view');
+          const isPostsMode = avatarViewer.classList.contains('is-post-random-view');
+
+          if (isProfileMode && !isPostsMode) {
             showRandomProfileImage();
-          } else if (avatarViewer.classList.contains('is-post-random-view')) {
+          } else if (isPostsMode && !isProfileMode) {
             showRandomPostImage().catch(error => console.warn('No se pudo cambiar la imagen de Posts:', error));
           }
         });
         let currentRandomProfileImage = null;
         function showRandomProfileImage() {
-          const candidates = [...document.querySelectorAll('#profile-images-page .image-post-button img')];
+          const candidates = [...document.querySelectorAll('#profile-images-page .image-post-button img')].filter(image => image.closest('#profile-images-page'));
           if (!candidates.length) return;
           const available = candidates.filter(image => image !== currentRandomProfileImage);
           const pool = available.length ? available : candidates;
@@ -2067,6 +2075,7 @@
           currentRandomProfileImage = chosen;
           stopGifSlideshow();
           prepareSingleImageViewer(chosen, `${chosen.alt || 'Imagen de Perfil'} ampliada`);
+          avatarViewer.classList.remove('is-post-random-view');
           avatarViewer.classList.remove('is-post-random-view');
           avatarViewer.classList.add('is-profile-random-view');
         }
@@ -2095,7 +2104,8 @@
             else {
               const src = image.currentSrc || image.src || image.dataset.postSrc;
               prepareSingleImageViewer({ src, currentSrc: src, alt: image.alt }, 'GIF ampliado');
-              avatarViewer.classList.add('is-post-random-view');
+              avatarViewer.classList.remove('is-profile-random-view');
+          avatarViewer.classList.add('is-post-random-view');
             }
           }, true);
         });
@@ -2120,10 +2130,12 @@
             avatarViewer.classList.remove('is-post-random-view', 'is-profile-random-view');
             if (image.closest('#posts-page')) {
               currentRandomPostImage = image;
-              avatarViewer.classList.add('is-post-random-view');
+              avatarViewer.classList.remove('is-profile-random-view');
+          avatarViewer.classList.add('is-post-random-view');
             } else if (image.closest('#profile-images-page')) {
               currentRandomProfileImage = image;
-              avatarViewer.classList.add('is-profile-random-view');
+              avatarViewer.classList.remove('is-post-random-view');
+          avatarViewer.classList.add('is-profile-random-view');
             }
 
             avatarViewer.classList.remove('is-project-link-view', 'is-pinned-extra-view');
