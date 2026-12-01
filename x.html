@@ -7,7 +7,11 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="version" content="31082026 1230">
+    <meta name="version" content="01112026 v.0153">
+    <meta name="author" content="NVIV">
+    <meta name="copyright" content="Copyright © 2026 NVIV. Todos los derechos reservados.">
+    <meta name="owner" content="NVIV">
+    <meta name="rights" content="Prohibida la reproducción o distribución no autorizada.">
     <title>XYZ</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <style>
@@ -39,7 +43,7 @@
       .back-arrow:active { background: rgba(239, 243, 244, .12); }
       .topbar-copy strong { display: block; font-size: 18px; }
       .topbar-copy small { color: #71767b; font-size: 13px; }
-      .cover { height: clamp(125px, 31vw, 180px); background: #333639 url("https://lh3.googleusercontent.com/d/1xJs8b2uXf9aEgWAEAHEgjhLfTG21QFMD=s1600") center / cover no-repeat; }
+      .cover { height: clamp(125px, 31vw, 180px); background: #333639 url("https://lh3.googleusercontent.com/d/1iTygRDt-6yfyU2wgc64Gwkyd_iRGGfmn=s1600") center / cover no-repeat; }
       .name-logo { display: block; width: auto; height: 24px; max-width: min(190px, 48vw); object-fit: contain; object-position: left center; }
       .topbar .name-logo { height: 20px; }  
       .profile-content { position: relative; padding: 0 16px; }
@@ -59,8 +63,8 @@
       .metadata i { width: 17px; margin-right: 5px; text-align: center; font-size: 14px; }
       .metadata a { color: #1d9bf0; text-decoration: none; }
       .metadata a:active { text-decoration: underline; }
-      .tabs { display: flex; height: 53px; border-bottom: 1px solid #2f3336; }
-      .tab { position: relative; flex: 1; display: grid; place-items: center; color: #71767b; font-size: 14px; font-weight: 500; }
+      .tabs { display: flex; align-items: stretch; justify-content: space-between; gap: 0; height: 53px; padding: 0 25px; border-bottom: 1px solid #2f3336; }
+      .tab { position: relative; flex: 0 0 auto; display: grid; place-items: center; color: #71767b; font-size: 14px; font-weight: 500; }
       .tab.active { color: #e7e9ea; font-weight: 700; }
       .tab.active::after { content: ""; position: absolute; bottom: 0; width: 56px; height: 4px; border-radius: 999px; background: #1d9bf0; }
       button.tab { padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 1; cursor: pointer; }
@@ -132,8 +136,10 @@
       #switch-playlist:focus-visible, #toggle-playlist-2:focus-visible, #scroll-to-top:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
       .avatar-viewer { position: fixed; z-index: 80; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px; border: 0; opacity: 0; visibility: hidden; background: rgba(0, 0, 0, .96); transition: opacity 220ms ease, visibility 220ms ease; }
       .avatar-viewer.is-open { opacity: 1; visibility: visible; }
-      .avatar-viewer img { display: block; width: min(100%, 520px); max-width: 100%; min-width: 0; height: auto; max-height: 78dvh; object-position: center; border-radius: 50%; object-fit: contain; transform: scale(.88); transition: transform 260ms cubic-bezier(.2,.8,.2,1); }
-      .avatar-viewer.is-open img { transform: scale(1); }
+      .avatar-viewer img { display: block; width: min(100%, 520px); max-width: 100%; min-width: 0; height: auto; max-height: 78dvh; object-position: center; border-radius: 0; object-fit: contain; transform: none; transition: opacity 220ms ease; }
+      .avatar-viewer.is-open img { transform: none; }
+      .avatar-viewer.is-profile-view #viewer-image { border-radius: 50%; }
+      .avatar-viewer.is-profile-view #viewer-image-2, .avatar-viewer.is-profile-view #viewer-image-3 { border-radius: 0; }
       .viewer-gallery { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; width: 100%; max-width: 100%; min-width: 0; min-height: 0; margin-inline: auto; }
       #viewer-image-2, #viewer-image-3 { display: none; }
       .avatar-viewer.is-post .viewer-gallery { width: min(100%, 900px); max-height: 88dvh; overflow-x: hidden; overflow-y: auto; }
@@ -148,7 +154,7 @@
       .avatar-viewer.is-emoji-view img.is-gray-emoji { filter: grayscale(100%); }
       #emoji-viewer-caption { display: none; }
       .avatar-viewer.is-emoji-view #emoji-viewer-caption { display: block; grid-column: 1 / -1; width: 100%; margin: 2px 0 0; color: #fff; font-size: 9px; font-style: italic; line-height: 1.35; text-align: center; }
-      .viewer-close { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 14px; width: 42px; height: 42px; border: 0; border-radius: 50%; color: #fff; background: #FF0000; font-size: 28px; line-height: 1; }
+      .viewer-close { position: absolute; z-index: 2147483647; top: max(14px, env(safe-area-inset-top)); left: 14px; display: grid; place-items: center; width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; border: 1px solid rgba(255, 255, 255, .18); border-radius: 50%; color: #fff; background: rgba(255, 0, 0, .32); font-size: 28px; line-height: 1; cursor: pointer; pointer-events: auto; touch-action: manipulation; }
       @keyframes open-app { 0% { inset: var(--top) var(--right) var(--bottom) var(--left); border-radius: 22%; } 100% { inset: 0; border-radius: 0; } }
       #desktop-blocker { display: none; position: fixed; z-index: 100; inset: 0; place-items: center; padding: 32px; color: #e7e9ea; background: #000; text-align: center; }
       #desktop-blocker svg { width: 42px; margin-bottom: 18px; }
@@ -166,6 +172,7 @@
       #book-email { position: absolute; z-index: 2147483647; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: none; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #1DA1F2; color: #fff; font-size: 22px; cursor: pointer; }
       .avatar-viewer.is-open.is-book-view #book-email { display: grid; }
       #book-email:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+      #avatar-viewer #close-avatar { position: fixed !important; z-index: 2147483647 !important; top: max(14px, env(safe-area-inset-top)) !important; left: 14px !important; display: grid !important; pointer-events: auto !important; touch-action: manipulation !important; isolation: isolate; }
       .viewer-close, #gif-next, #book-email, #toggle-playlist-2, #switch-playlist, #scroll-to-top { width: 56px; height: 56px; min-width: 56px; min-height: 56px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 50%; color: #fff; background: rgba(29, 161, 242, .25) !important; box-shadow: 0 4px 14px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
       .viewer-close, #toggle-playlist-2[aria-pressed="true"] { background: rgba(255, 0, 0, .25) !important; }
       #book-email { background: rgba(255, 215, 0, .25) !important; }
@@ -174,6 +181,8 @@
       #pinned-link-button { position: absolute; z-index: 2147483647; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: none; place-items: center; width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; border: 1px solid rgba(255, 255, 255, .12); border-radius: 50%; color: #fff; background: rgba(29, 161, 242, .25); box-shadow: 0 4px 14px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); font-size: 22px; cursor: pointer; }
       .avatar-viewer.is-open.is-pinned-link-view #pinned-link-button { display: grid; }
       .avatar-viewer.is-open.is-pinned-extra-view #pinned-link-button { display: grid; }
+      .avatar-viewer.is-open.is-project-link-view #pinned-link-button { text-decoration: none; display: grid; background: rgba(0, 190, 95, .88); border-color: rgba(255, 255, 255, .2); }
+      .avatar-viewer.is-open.is-project-link-view #pinned-link-button:active { background: rgba(0, 145, 72, .96) !important; }
       #pinned-link-button:active { background: rgba(255, 255, 255, .12) !important; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
       #pinned-link-button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
       .pinned-extra-image-button { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; overflow: hidden; cursor: pointer; }
@@ -205,7 +214,7 @@
           <div class="cover" aria-hidden="true"></div>
           <div class="profile-content">
             <button id="open-avatar" class="avatar-button" type="button" aria-label="Ampliar imagen de perfil">
-              <img draggable="false" class="avatar" src="https://lh3.googleusercontent.com/d/1Tbqo7w_U2gXWKDtCxjDh3ZVZLXIhx6YW=s600" alt="perfil NVIV">
+              <img draggable="false" class="avatar" src="https://lh3.googleusercontent.com/d/1uhC-TQ6JMwrfcQp_09l8AgXOkxd3S94x=s600" alt="perfil NVIV">
             </button>
             <div class="identity">
               <h1><img draggable="false" class="name-logo" src="https://lh3.googleusercontent.com/d/1UYbM7Loo-CQw0xbqepgUga-169s36M5S=s600" alt="NVIV"></h1>
@@ -223,14 +232,14 @@
           <nav class="tabs" aria-label="Contenido del perfil">
             <button class="tab active" type="button" data-tab-page="posts-page">Posts</button>
             <button class="tab" type="button" data-tab-page="replies-page">Respuestas</button>
-            <button class="tab" type="button" data-tab-page="ads-page">CdH</button>
+            <button class="tab" type="button" data-tab-page="ads-page">Proyectos</button>
             <button class="tab" type="button" data-tab-page="profile-images-page">Perfil</button>
           </nav>
           <article class="profile-post">
             <p class="pinned-label"><span class="icon-slot"><i class="fa-solid fa-thumbtack" style="color: rgb(255, 255, 255);"></i></span>Fijado</p>
             <div class="post-row">
               <button class="post-avatar-button" type="button" aria-label="Ampliar imagen de perfil">
-              <img draggable="false" class="post-avatar" src="https://lh3.googleusercontent.com/d/1Tbqo7w_U2gXWKDtCxjDh3ZVZLXIhx6YW=s200" alt="Perfil NVIV">
+              <img draggable="false" class="post-avatar" src="https://lh3.googleusercontent.com/d/1uhC-TQ6JMwrfcQp_09l8AgXOkxd3S94x=s200" alt="Perfil NVIV">
               </button>
               <div class="post-body">
                 <div class="post-heading">
@@ -251,29 +260,11 @@
             </div>
           </article>
           <p class="page-credit">by NVIV (2026).</p>
-          <article class="profile-post">
-            <p class="pinned-label"><span class="icon-slot"><i class="fa-solid fa-thumbtack" style="color: rgb(255, 255, 255);"></i></span>Fijado</p>
-            <div class="post-row">
-              <button class="post-avatar-button" type="button" aria-label="Ampliar imagen de perfil">
-                <img draggable="false" class="post-avatar" src="https://lh3.googleusercontent.com/d/1Tbqo7w_U2gXWKDtCxjDh3ZVZLXIhx6YW=s200" alt="Perfil NVIV">
-              </button>
-              <div class="post-body">
-                <div class="post-heading">
-                  <div class="post-author"><img draggable="false" class="post-name-logo" src="https://lh3.googleusercontent.com/d/1UYbM7Loo-CQw0xbqepgUga-169s36M5S=s300" alt="NVIV"><span>@uele06 · 01 oct.</span></div>
-                  <div class="post-menu" aria-label="Opciones"><span class="icon-slot"><i class="fa-solid fa-ellipsis" style="color: rgb(255, 255, 255);"></i></span></div>
-                </div>
-                <div class="post-media">
-                  <button id="pinned-extra-image-button" class="pinned-extra-image-button" type="button" aria-label="Ampliar imagen fijada">
-                    <img draggable="false" src="https://lh3.googleusercontent.com/d/1aWV8w0qTKyr4eeVlDhDe7fbDewIyNWa6=s1600" alt="Imagen fijada del Post">
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
       </section>
       <section id="posts-page" class="tab-page" aria-label="Posts" aria-hidden="true">
         <header class="tab-page-header">
           <button class="tab-page-back" type="button" aria-label="Volver al perfil"><i class="fa-solid fa-arrow-left" style="color: rgb(255, 255, 255);"></i></button>
+          <!--POST-->
           <h2>Posts</h2>
         </header>
         <div class="image-feed" aria-label="Imágenes de Posts, de la más reciente a la más antigua">
@@ -654,6 +645,7 @@
           </article>
         </div>
       </section>
+      <!--RESPUESTAS-->
       <section id="replies-page" class="tab-page" aria-label="Respuestas" aria-hidden="true">
         <header class="tab-page-header">
           <button class="tab-page-back" type="button" aria-label="Volver al perfil"><i class="fa-solid fa-arrow-left" style="color: rgb(255, 255, 255);"></i></button>
@@ -671,6 +663,42 @@
               <img draggable="false" class="img_private" src="https://drive.google.com/thumbnail?id=1f0K-pRkgF8V6m41Oq7-_h3-nOcK6Qgub&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1f0K-pRkgF8V6m41Oq7-_h3-nOcK6Qgub=s2400';" alt="Separador" loading="lazy">
             </div>
           </article>
+          <article class="image-post">
+            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+              <img draggable="false" src="https://drive.google.com/thumbnail?id=1VLf7Iw6vJ8Vv4yeKbDhIP1d-jbsOpYrx&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1VLf7Iw6vJ8Vv4yeKbDhIP1d-jbsOpYrx';" alt="Imagen de Respuestas" loading="eager">
+            </button>
+          </article>
+          <article class="image-post">
+            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+              <img draggable="false" src="https://drive.google.com/thumbnail?id=1jv7S5RViQoMXtaEpfADX_x-aNFqbHJiA&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1jv7S5RViQoMXtaEpfADX_x-aNFqbHJiA';" alt="Imagen de Respuestas" loading="eager">
+            </button>
+          </article>
+          <article class="image-post">
+            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+              <img draggable="false" src="https://drive.google.com/thumbnail?id=1Do9TIkqFdkDYQsyBJBQ1NmHam3So2lLJ&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1Do9TIkqFdkDYQsyBJBQ1NmHam3So2lLJ';" alt="Imagen de Respuestas" loading="eager">
+            </button>
+          </article>
+          <article class="image-post">
+            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+              <img draggable="false" src="https://drive.google.com/thumbnail?id=1RN8Ob2NIwPjMXmoGpxMGeGFz5BWb81bu&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1RN8Ob2NIwPjMXmoGpxMGeGFz5BWb81bu';" alt="Imagen de Respuestas" loading="eager">
+            </button>
+          </article>
+          <article class="image-post">
+            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+              <img draggable="false" src="https://drive.google.com/thumbnail?id=1hOIC0zorvzMNEHD_Vr4sB4iNsM11IKP1&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1hOIC0zorvzMNEHD_Vr4sB4iNsM11IKP1';" alt="Imagen de Respuestas" loading="eager">
+            </button>
+          </article>
+          <article class="image-post">
+            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
+              <img draggable="false" src="https://drive.google.com/thumbnail?id=1Oi7t4qSnTqbRLmU9ee9KSDKakikSmNsF&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1Oi7t4qSnTqbRLmU9ee9KSDKakikSmNsF=s2400';" alt="Imagen de Respuestas" loading="eager">
+            </button>
+          </article>
+          <article class="image-post response-separator">
+            <div class="image-post-button" aria-label="Separador de imágenes">
+              <img draggable="false" class="img_private" src="https://drive.google.com/thumbnail?id=1f0K-pRkgF8V6m41Oq7-_h3-nOcK6Qgub&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1f0K-pRkgF8V6m41Oq7-_h3-nOcK6Qgub=s2400';" alt="Separador" loading="lazy">
+            </div>
+          </article>
+
           <article class="image-post">
             <button class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1YMfaDqWqu7K-2_llMbQ_vjXezwfIE-3Z&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1YMfaDqWqu7K-2_llMbQ_vjXezwfIE-3Z=s2400';" alt="r059" loading="lazy">
@@ -1018,62 +1046,44 @@
           </article>
         </div>
       </section>
-      <section id="ads-page" class="tab-page" aria-label="Cuadro de Horror" aria-hidden="true">
+      <!--PROYECTOS-->
+      <section id="ads-page" class="tab-page" aria-label="Proyectos" aria-hidden="true">
         <header class="tab-page-header">
           <button class="tab-page-back" type="button" aria-label="Volver al perfil"><i class="fa-solid fa-arrow-left" style="color: rgb(255, 255, 255);"></i></button>
-          <h2>Cuadro de Horror</h2>
+          <h2>Proyectos</h2>
         </header>
-        <div class="image-feed" aria-label="Imágenes del Cuadro de Horror">
-          <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen del Cuadro de Horror">
-              <img draggable="false" src="https://drive.google.com/thumbnail?id=1RmymeOT2A9INmQoJnctbx7QAxEMFFud-&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1RmymeOT2A9INmQoJnctbx7QAxEMFFud-=s2400';" alt="ch07" loading="lazy">
+        <div class="image-feed" aria-label="Publicaciones de Proyectos">
+        <div class="image-feed-separator" role="separator" aria-hidden="true"></div>
+        <article class="image-post">
+            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Proyecto">
+              <img draggable="false" src="https://drive.google.com/thumbnail?id=1rY3uv3zromGVzslQtd9pC0XIyS-LcZ0U&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1rY3uv3zromGVzslQtd9pC0XIyS-LcZ0U=s2400';" alt="Proyecto" loading="lazy">
             </button>
           </article>
-          <div class="image-feed-separator" aria-hidden="true"></div>
+        <div class="image-feed-separator" role="separator" aria-hidden="true"></div>
           <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen del Cuadro de Horror">
-              <img draggable="false" src="https://drive.google.com/thumbnail?id=1i8yVsxrrL8NzmkQWGWPnhm_D1SAJSLeh&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1i8yVsxrrL8NzmkQWGWPnhm_D1SAJSLeh=s2400';" alt="ch06" loading="lazy">
+            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Proyecto">
+              <img draggable="false" src="https://drive.google.com/thumbnail?id=1dSJkAa7ppTLDBOuPppRRlaZ--ZTwWPK1&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1dSJkAa7ppTLDBOuPppRRlaZ--ZTwWPK1=s2400';" alt="Proyecto" loading="lazy">
             </button>
           </article>
-          <div class="image-feed-separator" aria-hidden="true"></div>
-          <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen del Cuadro de Horror">
-              <img draggable="false" src="https://drive.google.com/thumbnail?id=1yKHH6noJ1POszYh3bILbHjqhzsLlRMS4&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1yKHH6noJ1POszYh3bILbHjqhzsLlRMS4=s2400';" alt="ch05" loading="lazy">
-            </button>
-          </article>
-          <div class="image-feed-separator" aria-hidden="true"></div>
-          <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen del Cuadro de Horror">
-              <img draggable="false" src="https://drive.google.com/thumbnail?id=1VkXWTdCfJWBLeNfVVNi4TbPTHalFZhrQ&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1VkXWTdCfJWBLeNfVVNi4TbPTHalFZhrQ=s2400';" alt="ch04" loading="lazy">
-            </button>
-          </article>
-          <div class="image-feed-separator" aria-hidden="true"></div>
-          <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen del Cuadro de Horror">
-              <img draggable="false" src="https://drive.google.com/thumbnail?id=10R4VMgEgFc3_eYSNmo5I6PjKvO2WaWwG&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/10R4VMgEgFc3_eYSNmo5I6PjKvO2WaWwG=s2400';" alt="ch03" loading="lazy">
-            </button>
-          </article>
-          <div class="image-feed-separator" aria-hidden="true"></div>
-          <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen del Cuadro de Horror">
-              <img draggable="false" src="https://drive.google.com/thumbnail?id=1l2vZea8517MqAAGA_ingb2okx8-C6Aeu&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1l2vZea8517MqAAGA_ingb2okx8-C6Aeu=s2400';" alt="ch02" loading="lazy">
-            </button>
-          </article>
-          <div class="image-feed-separator" aria-hidden="true"></div>
-          <article class="image-post">
-            <button class="image-post-button" type="button" aria-label="Ampliar imagen del Cuadro de Horror">
-              <img draggable="false" src="https://drive.google.com/thumbnail?id=1JeQmKSaPyaQsYen4SiGkIBg0tz1i-o8t&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1JeQmKSaPyaQsYen4SiGkIBg0tz1i-o8t=s2400';" alt="ch01" loading="lazy">
-            </button>
-          </article>
-          <div class="image-feed-separator" aria-hidden="true"></div>
-        </div>
+      </div>
       </section>
+      <!--PERFIL-->
       <section id="profile-images-page" class="tab-page" aria-label="Perfil" aria-hidden="true">
         <header class="tab-page-header">
           <button class="tab-page-back" type="button" aria-label="Volver al perfil"><i class="fa-solid fa-arrow-left" style="color: rgb(255, 255, 255);"></i></button>
           <h2>Perfil</h2>
         </header>
         <div class="image-feed" aria-label="Publicaciones de Perfil">
+          <article class="image-post">
+            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Perfil">
+              <img draggable="false" src="https://drive.google.com/thumbnail?id=1OJY8_1P8qu62JE_27qSmMkzeLeBV_oxh&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1OJY8_1P8qu62JE_27qSmMkzeLeBV_oxh=s2400';" alt="Perfil" loading="eager">
+            </button>
+          </article>
+          <article class="image-post">
+            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Perfil">
+              <img draggable="false" src="https://drive.google.com/thumbnail?id=1hofRyX50PxbNUgZQbIRjtO88aCWxmh2L&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1hofRyX50PxbNUgZQbIRjtO88aCWxmh2L=s2400';" alt="Perfil" loading="lazy">
+            </button>
+          </article>
           <article class="image-post">
             <button class="image-post-button" type="button" aria-label="Ampliar imagen de Perfil">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1X0ODi_Bt7Y0jlxp1gim-6OekBtTJkyWn&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1X0ODi_Bt7Y0jlxp1gim-6OekBtTJkyWn=s2400';" alt="pl013" loading="lazy">
@@ -1153,9 +1163,9 @@
         <button id="book-email" type="button" aria-label="Abrir página del libro"><i class="fa-solid fa-cart-plus" style="color: rgb(255, 255, 255);" aria-hidden="true"></i></button>
         <button id="gif-next" type="button" aria-label="Siguiente GIF"><i class="fa-solid fa-angle-right" style="color: rgb(255, 255, 255);" aria-hidden="true"></i></button>
         <button id="close-avatar" class="viewer-close" type="button" aria-label="Cerrar"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-        <button id="pinned-link-button" type="button" aria-label="Abrir enlace"><i class="fa-solid fa-link" style="color: rgb(255, 255, 255);"></i></button>
+        <a id="pinned-link-button" aria-label="Abrir enlace" target="_blank" rel="noopener noreferrer" hidden><i class="fa-solid fa-link" style="color: rgb(255, 255, 255);"></i></a>
         <div class="viewer-gallery">
-          <img draggable="false" id="viewer-image" src="https://lh3.googleusercontent.com/d/1Tbqo7w_U2gXWKDtCxjDh3ZVZLXIhx6YW=s1600" alt="Imagen de perfil ampliada de NVIV">
+          <img draggable="false" id="viewer-image" src="https://lh3.googleusercontent.com/d/1uhC-TQ6JMwrfcQp_09l8AgXOkxd3S94x=s1600" alt="Imagen de perfil ampliada de NVIV">
           <img draggable="false" id="viewer-image-2" src="" alt="Segunda imagen de la publicación ampliada">
           <img draggable="false" id="viewer-image-3" src="" alt="Tercera imagen de la publicación ampliada">
           <p id="emoji-viewer-caption">&quot;Cuando estoy entre listos, me hago el tonto; <br> y cuando estoy entre los estúpidos, me hago el loco&quot;.</p>
@@ -1182,6 +1192,29 @@
         const avatarViewer = document.querySelector('#avatar-viewer');
         const closeAvatar = document.querySelector('#close-avatar');
         const viewerImage = document.querySelector('#viewer-image');
+        const forceCloseViewer = event => {
+          const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+          const target = event.target;
+          const hitClose = path.includes(closeAvatar) ||
+            target === closeAvatar ||
+            (target && typeof target.closest === 'function' && target.closest('#close-avatar'));
+          if (!hitClose) return;
+          event.preventDefault();
+          event.stopPropagation();
+          if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+          avatarViewer.classList.remove('is-open');
+          avatarViewer.setAttribute('aria-hidden', 'true');
+          avatarViewer.style.removeProperty('opacity');
+          avatarViewer.style.removeProperty('visibility');
+          avatarViewer.style.removeProperty('pointer-events');
+          if (window.__avatarViewerCloseCleanup) {
+            try { window.__avatarViewerCloseCleanup(); } catch (_) {}
+          }
+        };
+        document.addEventListener('pointerdown', forceCloseViewer, true);
+        document.addEventListener('click', forceCloseViewer, true);
+        closeAvatar.addEventListener('pointerdown', forceCloseViewer, true);
+        closeAvatar.addEventListener('click', forceCloseViewer, true);
         const viewerImage2 = document.querySelector('#viewer-image-2');
         const viewerImage3 = document.querySelector('#viewer-image-3');
         const postImages = document.querySelectorAll('.profile-post .post-image-button img');
@@ -1668,11 +1701,35 @@
           closeTabPages();
           useScrollArea(destination);
         }));
+        window.__avatarViewerCloseCleanup = () => {
+          try { stopGifSlideshow(); } catch (_) {}
+          try { updateScrollToTopButton(); } catch (_) {}
+          pinnedLinkButton.removeAttribute('href'); pinnedLinkButton.hidden = true;
+        };
         function hideAvatar() {
-          stopGifSlideshow();
-          avatarViewer.classList.remove('is-open', 'is-book-view', 'is-emoji-view', 'is-pinned-link-view', 'is-pinned-extra-view');
-          delete pinnedLinkButton.dataset.href;
+          avatarViewer.classList.remove('is-open');
           avatarViewer.setAttribute('aria-hidden', 'true');
+          pinnedLinkButton.removeAttribute('href'); pinnedLinkButton.hidden = true;
+          const cleanupShape = () => {
+            avatarViewer.classList.remove(
+              'is-book-view', 'is-emoji-view', 'is-pinned-link-view',
+              'is-pinned-extra-view', 'is-post', 'is-feed-image',
+              'is-profile-view', 'is-gif-view'
+            );
+          };
+          const onFadeEnd = event => {
+            if (event.target !== avatarViewer || event.propertyName !== 'opacity') return;
+            avatarViewer.removeEventListener('transitionend', onFadeEnd);
+            if (!avatarViewer.classList.contains('is-open')) cleanupShape();
+          };
+          avatarViewer.addEventListener('transitionend', onFadeEnd);
+          window.setTimeout(() => {
+            if (!avatarViewer.classList.contains('is-open')) {
+              avatarViewer.removeEventListener('transitionend', onFadeEnd);
+              cleanupShape();
+            }
+          }, 300);
+          try { stopGifSlideshow(); } catch (error) { console.warn('No se pudo detener el GIF:', error); }
           updateScrollToTopButton();
         }
         function showImages(isPost) {
@@ -1687,6 +1744,7 @@
             viewerImage.alt = 'Imagen de perfil ampliada de NVIV';
           }
           avatarViewer.classList.toggle('is-post', isPost);
+          avatarViewer.classList.toggle('is-profile-view', !isPost);
           avatarViewer.classList.remove('is-feed-image');
           avatarViewer.setAttribute('aria-label', isPost ? 'Imágenes de publicación ampliadas' : 'Imagen de perfil ampliada');
           avatarViewer.classList.add('is-open');
@@ -1736,7 +1794,7 @@
             viewerImage.alt = `${image.alt} ampliada`;
             viewerImage2.src = '';
             viewerImage3.src = '';
-            avatarViewer.classList.remove('is-post');
+            avatarViewer.classList.remove('is-post', 'is-profile-view');
             avatarViewer.classList.add('is-feed-image');
             avatarViewer.setAttribute('aria-label', 'Imagen del Post ampliada');
             avatarViewer.classList.add('is-open');
@@ -1947,12 +2005,18 @@
         document.querySelectorAll('#posts-page img[data-post-src]').forEach(image => postImageObserver.observe(image.closest('.image-post')));
         feedImages.forEach(image => {
           image.addEventListener('click', () => {
+            const isProjectImage = [ '1rY3uv3zromGVzslQtd9pC0XIyS-LcZ0U', '1dSJkAa7ppTLDBOuPppRRlaZ--ZTwWPK1' ].some(id => image.currentSrc.includes(id) || image.src.includes(id));
             avatarViewer.classList.toggle('is-book-view', image.alt.trim().toLowerCase() === 'libro');
             viewerImage.src = image.currentSrc || image.src;
             viewerImage.alt = `${image.alt} ampliada`;
             viewerImage2.src = '';
             viewerImage3.src = '';
-            avatarViewer.classList.remove('is-post');
+            avatarViewer.classList.remove('is-post', 'is-profile-view', 'is-project-link-view');
+            pinnedLinkButton.removeAttribute('href'); pinnedLinkButton.hidden = true;
+            if (isProjectImage) {
+              pinnedLinkButton.href = 'https://intellysis-dev.github.io/inmotion1.github.io/index.html'; pinnedLinkButton.hidden = false;
+              avatarViewer.classList.add('is-project-link-view');
+            }
             avatarViewer.classList.add('is-feed-image');
             avatarViewer.setAttribute('aria-label', 'Imagen de publicación ampliada');
             avatarViewer.classList.add('is-open');
@@ -1976,20 +2040,12 @@
           viewerImage2.src = '';
           viewerImage3.src = '';
           pinnedLinkButton.dataset.href = href;
-          avatarViewer.classList.remove('is-post', 'is-book-view', 'is-emoji-view', 'is-pinned-link-view');
+          avatarViewer.classList.remove('is-post', 'is-profile-view', 'is-book-view', 'is-emoji-view', 'is-pinned-link-view');
           avatarViewer.classList.add('is-feed-image', 'is-pinned-extra-view', 'is-open');
           avatarViewer.setAttribute('aria-label', altText);
           avatarViewer.setAttribute('aria-hidden', 'false');
           updateScrollToTopButton();
         }
-        pinnedLinkButton.addEventListener('click', event => {
-          event.stopPropagation();
-          const href = pinnedLinkButton.dataset.href;
-          if (!href) return;
-          stopAllActivePlaylists();
-          window.open(href, '_blank', 'noopener,noreferrer');
-        });
-        closeAvatar.addEventListener('click', hideAvatar);
         avatarViewer.addEventListener('click', event => {
           if (event.target === avatarViewer) hideAvatar();
         });
