@@ -1300,6 +1300,12 @@
         }
         connectDeviceBattery();
         const deviceTimeFormatter = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', hour12: true, hourCycle: 'h12' });
+        function formatDeviceTime(date) {
+          return deviceTimeFormatter.formatToParts(date)
+            .filter(part => part.type !== 'dayPeriod')
+            .map(part => part.value)
+            .join('');
+        }
         const shortWeekdays = ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'];
         const shortMonths = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
         function formatCompactDeviceDate(date) {
@@ -1307,10 +1313,10 @@
         }
         function updateDeviceClock() {
           const now = new Date();
-          clockHours.textContent = deviceTimeFormatter.format(now);
+          clockHours.textContent = formatDeviceTime(now);
           clockDate.textContent = formatCompactDeviceDate(now);
           clock.dateTime = now.toISOString();
-          clock.setAttribute('aria-label', `${formatCompactDeviceDate(now)}, ${deviceTimeFormatter.format(now)}`);
+          clock.setAttribute('aria-label', `${formatCompactDeviceDate(now)}, ${formatDeviceTime(now)}`);
         }
         updateDeviceClock();
         window.setInterval(updateDeviceClock, 1000);
