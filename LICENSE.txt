@@ -1,7 +1,58 @@
-Copyright © 2025 NVIV [Alan Torres Corona]
+# LICENCIA PROPIETARIA
+##  XYZ NVIV Profile (2026)
+
+**Copyright © 2026 AJTC (NVIV-dev)**
 
 Todos los derechos reservados.
 
-Este software es propietario y confidencial. Queda estrictamente prohibida su copia, modificación, distribución o uso no autorizado sin el consentimiento previo por escrito del autor.
+### 1. TITULARIDAD
 
-Contact: 06.uele@gmail.com
+  XYZ NVIV Profile (2026) es un proyecto de software propietario desarrollado por AJTC, quien utiliza el seudónimo NVIV-dev.
+  
+  El titular conserva los derechos de autor y los derechos patrimoniales que legalmente le correspondan sobre los elementos originales del proyecto.
+
+### 2. NATURALEZA DE LA LICENCIA
+
+  Este proyecto no se distribuye bajo una licencia de software libre ni bajo una licencia de código abierto.
+  
+  La publicación del repositorio tiene fines de consulta, documentación y exhibición. No implica la concesión de permisos generales para reutilizar, modificar, distribuir o explotar el software.
+
+### 3. USOS NO AUTORIZADOS
+
+  Salvo autorización previa y expresa por escrito del titular, queda prohibido:
+  
+  - Copiar o reproducir total o parcialmente el código fuente original.
+  - Modificar, adaptar o crear obras derivadas del código.
+  - Redistribuir, publicar o sublicenciar copias del proyecto.
+  - Comercializar, vender o explotar económicamente el software o sus componentes originales.
+  - Presentar el proyecto o sus elementos originales como una creación propia.
+  - Eliminar, alterar u ocultar los avisos de autoría y derechos de propiedad intelectual.
+
+### 4. AUTORIZACIONES
+
+  Cualquier permiso de uso, reproducción, modificación, distribución o explotación deberá contar con autorización previa y expresa del titular.
+  
+  La autorización para una actividad específica no implica la concesión de otros derechos.
+
+### 5. COMPONENTES DE TERCEROS
+
+  Las bibliotecas, tipografías, iconos, imágenes, servicios y demás recursos pertenecientes a terceros no forman parte de esta declaración de titularidad.
+  
+  Dichos componentes se encuentran sujetos a los derechos y licencias de sus respectivos propietarios y si existe una solicitud o reclamo de titularidad  serán eliminados.
+
+### 6. AUSENCIA DE GARANTÍAS
+
+  El software se proporciona tal como está disponible, sin garantías expresas o implícitas de funcionamiento, disponibilidad o idoneidad para un propósito particular, en la medida permitida por la legislación aplicable.
+
+### 7. DERECHOS RESERVADOS
+
+  Todo derecho no concedido expresamente permanece reservado al titular, dentro de los límites establecidos por la legislación aplicable.
+
+### 8. CONTACTO
+
+  Para solicitar autorización de uso o realizar consultas relacionadas con la propiedad intelectual del proyecto, utiliza el correo de contacto indicado en el repositorio.
+
+---
+
+**Copyright © 2026 AJTC (NVIV-dev).**  
+**Todos los derechos reservados.**
