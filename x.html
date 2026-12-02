@@ -71,24 +71,9 @@
       button.tab { padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 1; cursor: pointer; }
       .tab-page { position: absolute; z-index: 75; inset: 0; overflow-y: auto; color: #e7e9ea; background: #000; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 180ms ease, visibility 180ms ease; }
       .tab-page.is-visible { opacity: 1; visibility: visible; pointer-events: auto; }
-      .tab-page-header {
-        position: sticky; top: 0; z-index: 2;
-        display: flex; flex-direction: row; flex-wrap: nowrap;
-        align-items: center; justify-content: flex-start;
-        gap: 22px; box-sizing: border-box;
-        width: 100%; height: 53px; min-height: 53px;
-        padding: 0 16px; border-bottom: 1px solid #2f3336;
-        background: rgba(0, 0, 0, .94);
-      }
-      .tab-page-header .tab-page-back {
-        flex: 0 0 34px; width: 34px; min-width: 34px;
-        margin: 0; align-self: center;
-      }
-      .tab-page-header h2 {
-        display: block; flex: 0 1 auto;
-        margin: 0; padding: 0; line-height: 1.2;
-        white-space: nowrap; align-self: center;
-      }
+      .tab-page-header { position: sticky; top: 0; z-index: 2; display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 22px; box-sizing: border-box; width: 100%; height: 53px; min-height: 53px; padding: 0 16px; border-bottom: 1px solid #2f3336; background: rgba(0, 0, 0, .94); }
+      .tab-page-header .tab-page-back { flex: 0 0 34px; width: 34px; min-width: 34px; margin: 0; align-self: center; }
+      .tab-page-header h2 { display: block; flex: 0 1 auto; margin: 0; padding: 0; line-height: 1.2; white-space: nowrap; align-self: center; }
       #posts-page .tab-page-header { margin-bottom: 16px; }
       #posts-page .tab-page-header::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 16px; border-top: 1px solid #373B3E; background: #000; pointer-events: none; }
       .post-avatar-button { display: block; flex: 0 0 42px; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
@@ -159,7 +144,7 @@
       .avatar-viewer.is-open { opacity: 1; visibility: visible; }
       .avatar-viewer img { display: block; width: min(100%, 520px); max-width: 100%; min-width: 0; height: auto; max-height: 78dvh; object-position: center; border-radius: 0; object-fit: contain; transform: none; transition: opacity 220ms ease; }
       .avatar-viewer.is-open img { transform: none; }
-            .avatar-viewer.is-profile-view #viewer-image-2, .avatar-viewer.is-profile-view #viewer-image-3 { border-radius: 0; }
+      .avatar-viewer.is-profile-view #viewer-image-2, .avatar-viewer.is-profile-view #viewer-image-3 { border-radius: 0; }
       .viewer-gallery { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; width: 100%; max-width: 100%; min-width: 0; min-height: 0; margin-inline: auto; }
       #viewer-image-2, #viewer-image-3 { display: none; }
       .avatar-viewer.is-post .viewer-gallery { width: min(100%, 900px); max-height: 88dvh; overflow-x: hidden; overflow-y: auto; }
@@ -193,26 +178,13 @@
       #posts-random-next { position: absolute; z-index: 2147483647; right: max(16px, env(safe-area-inset-right)); left: auto; bottom: max(16px, env(safe-area-inset-bottom)); display: none; place-items: center; width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; color: #fff; background: rgba(29,161,242,.25); box-shadow: 0 4px 14px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); font-size: 24px; cursor: pointer; }
       .avatar-viewer.is-open.is-post-random-view #posts-random-next,
       .avatar-viewer.is-open.is-profile-random-view #posts-random-next { display: grid; }
-      .avatar-viewer.is-open.is-profile-image-link-view #pinned-link-button {
-        display: grid !important;
-        bottom: calc(max(16px, env(safe-area-inset-bottom)) + 72px);
-        background: rgba(0, 190, 95, .88) !important;
-        border-color: rgba(255, 255, 255, .2);
-        text-decoration: none !important;
-      }
+      .avatar-viewer.is-open.is-profile-image-link-view #pinned-link-button { display: grid !important; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 72px); background: rgba(0, 190, 95, .88) !important; border-color: rgba(255, 255, 255, .2); text-decoration: none !important; }
       .avatar-viewer.is-open.is-post-random-view #pinned-link-button,
-      .avatar-viewer.is-open.is-post-random-view.is-project-link-view #pinned-link-button {
-        display: none !important;
-      }
+      .avatar-viewer.is-open.is-post-random-view.is-project-link-view #pinned-link-button { display: none !important; }
       .avatar-viewer.is-open.is-profile-image-link-view #pinned-link-button,
-      .avatar-viewer.is-open.is-profile-image-link-view #pinned-link-button i {
-        text-decoration: none !important;
-        border-bottom: 0 !important;
-        box-shadow: none;
-      }
+      .avatar-viewer.is-open.is-profile-image-link-view #pinned-link-button i { text-decoration: none !important; border-bottom: 0 !important; box-shadow: none; }
       #posts-random-next:active { background: rgba(255,255,255,.12); }
       #posts-random-next:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-
       #gif-next:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
       #book-email { position: absolute; z-index: 2147483647; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: none; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #1DA1F2; color: #fff; font-size: 22px; cursor: pointer; }
       .avatar-viewer.is-open.is-book-view #book-email { display: grid; }
@@ -222,29 +194,10 @@
       .viewer-close, #toggle-playlist-2[aria-pressed="true"] { background: rgba(255, 0, 0, .25) !important; }
       #book-email { background: rgba(255, 215, 0, .25) !important; }
       .viewer-close:active, #gif-next:active, #book-email:active, #toggle-playlist-2:active, #switch-playlist:active, #scroll-to-top:active { background: rgba(255, 255, 255, .12) !important; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
-      /* Todas las imágenes ampliadas conservan su proporción rectangular o cuadrada. */
-      #avatar-viewer .viewer-gallery img,
-      #avatar-viewer .viewer-gallery img.is-gray-emoji {
-        border-radius: 0 !important;
-        transform: none !important;
-        aspect-ratio: auto !important;
-        object-fit: contain !important;
-      }
-      /* Única excepción circular: el retrato principal del perfil. */
-      #avatar-viewer.is-profile-view #viewer-image {
-        width: min(78vw, 420px) !important;
-        aspect-ratio: 1 / 1 !important;
-        height: auto !important;
-        border-radius: 50% !important;
-        object-fit: cover !important;
-      }
+      #avatar-viewer.is-profile-view #viewer-image { width: min(78vw, 420px) !important; aspect-ratio: 1 / 1 !important; height: auto !important; border-radius: 50% !important; object-fit: cover !important; }
       #avatar-viewer:not(.is-profile-view) #viewer-image,
       #avatar-viewer #viewer-image-2,
-      #avatar-viewer #viewer-image-3 {
-        border-radius: 0 !important;
-        aspect-ratio: auto !important;
-        object-fit: contain !important;
-      }
+      #avatar-viewer #viewer-image-3 { border-radius: 0 !important; aspect-ratio: auto !important; object-fit: contain !important; }
       @media (prefers-reduced-motion: reduce) { .launch-layer { animation-duration: 1ms; } #x-screen, .launch-layer.is-fading { transition-duration: 1ms; } }
       #pinned-link-button { position: absolute; z-index: 2147483647; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: none; place-items: center; width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; border: 1px solid rgba(255, 255, 255, .12); border-radius: 50%; color: #fff; background: rgba(29, 161, 242, .25); box-shadow: 0 4px 14px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); font-size: 22px; cursor: pointer; }
       .avatar-viewer.is-open.is-pinned-link-view #pinned-link-button { display: grid; }
@@ -259,25 +212,9 @@
       .profile-post .post-body #pinned-extra-image-button { width: 100%; }
       #pinned-extra-image-button img { display: block; width: 100%; height: auto; }
       .pinned-image-separator { width: 100vw; height: 1px; background: rgba(255,255,255,0.35); margin: 0; position: relative; left: 50%; transform: translateX(-50%); }
-    
-      @keyframes postsTabHint {
-        0%, 3%, 6%, 9%, 12%, 15%, 18%, 100% {
-          color: #ffffff;
-          text-shadow: 0 0 0 rgba(65, 165, 255, 0);
-        }
-        1.5%, 4.5%, 7.5%, 10.5%, 13.5%, 16.5% {
-          color: #eaf6ff;
-          text-shadow: 0 0 5px rgba(65, 165, 255, .55), 0 0 10px rgba(65, 165, 255, .22);
-        }
-      }
-      .tab[data-tab-page="posts-page"] {
-        color: #ffffff !important;
-        animation: postsTabHint 6.5s steps(1, end) infinite !important;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        
-      }
-
+      @keyframes postsTabHint { 0%, 3%, 6%, 9%, 12%, 15%, 18%, 100% { color: #ffffff; text-shadow: 0 0 0 rgba(65, 165, 255, 0); } 1.5%, 4.5%, 7.5%, 10.5%, 13.5%, 16.5% { color: #eaf6ff; text-shadow: 0 0 5px rgba(65, 165, 255, .55), 0 0 10px rgba(65, 165, 255, .22); } }
+      .tab[data-tab-page="posts-page"] { color: #ffffff !important; animation: postsTabHint 6.5s steps(1, end) infinite !important; }
+      @media (prefers-reduced-motion: reduce) { }
     </style>
   </head>
   <body>
@@ -782,7 +719,6 @@
               <img draggable="false" class="img_private" src="https://drive.google.com/thumbnail?id=1f0K-pRkgF8V6m41Oq7-_h3-nOcK6Qgub&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1f0K-pRkgF8V6m41Oq7-_h3-nOcK6Qgub=s2400';" alt="Separador" loading="lazy">
             </div>
           </article>
-
           <article class="image-post">
             <div class="image-post-button" type="button" aria-label="Ampliar imagen de Respuestas">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1YMfaDqWqu7K-2_llMbQ_vjXezwfIE-3Z&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1YMfaDqWqu7K-2_llMbQ_vjXezwfIE-3Z=s2400';" alt="r059" loading="lazy">
@@ -1137,19 +1073,25 @@
           <h2>Proyectos</h2>
         </header>
         <div class="image-feed" aria-label="Publicaciones de Proyectos">
-        <div class="image-feed-separator" role="separator" aria-hidden="true"></div>
-        <article class="image-post" data-link-url="https://www.google.com/">
+          <div class="image-feed-separator" role="separator" aria-hidden="true"></div>
+          <article class="image-post" data-link-url="https://www.google.com/">
             <button class="image-post-button" type="button" aria-label="Ampliar imagen de Proyecto">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1rY3uv3zromGVzslQtd9pC0XIyS-LcZ0U&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1rY3uv3zromGVzslQtd9pC0XIyS-LcZ0U=s2400';" alt="Proyecto" loading="lazy">
             </button>
           </article>
-        <div class="image-feed-separator" role="separator" aria-hidden="true"></div>
+          <div class="image-feed-separator" role="separator" aria-hidden="true"></div>
           <article class="image-post" data-link-url="https://www.google.com/">
             <button class="image-post-button" type="button" aria-label="Ampliar imagen de Proyecto">
               <img draggable="false" src="https://drive.google.com/thumbnail?id=1dSJkAa7ppTLDBOuPppRRlaZ--ZTwWPK1&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1dSJkAa7ppTLDBOuPppRRlaZ--ZTwWPK1=s2400';" alt="Proyecto" loading="lazy">
             </button>
           </article>
-      </div>
+          <div class="image-feed-separator" role="separator" aria-hidden="true"></div>
+          <article class="image-post" data-link-url="https://www.google.com/">
+            <button class="image-post-button" type="button" aria-label="Ampliar imagen de Proyecto">
+              <img draggable="false" src="https://drive.google.com/thumbnail?id=1dSJkAa7ppTLDBOuPppRRlaZ--ZTwWPK1&amp;sz=w2400" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1dSJkAa7ppTLDBOuPppRRlaZ--ZTwWPK1=s2400';" alt="Proyecto" loading="lazy">
+            </button>
+          </article>
+        </div>
       </section>
       <!--PERFIL-->
       <section id="profile-images-page" class="tab-page" aria-label="Perfil" aria-hidden="true">
@@ -1829,8 +1771,6 @@
             image.classList.remove('is-gray-emoji');
             image.style.filter = '';
           });
-          // Forzar el ocultamiento de las imágenes secundarias, incluso si alguna
-          // clase CSS residual intenta volver a mostrarlas.
           viewerImage.style.display = 'block';
           viewerImage2.style.display = 'none';
           viewerImage3.style.display = 'none';
@@ -1872,7 +1812,6 @@
           updateScrollToTopButton();
         }
         avatarButton.addEventListener('click', () => showImages(false));
-        // Los tres emojis del robot/manos son decorativos y no abren el visor.
         animatedEmojis.forEach(emoji => {
           emoji.style.cursor = 'default';
           emoji.style.pointerEvents = 'none';
@@ -2021,25 +1960,20 @@
         async function preparePostImage(image, loadOriginal = false) {
           const existing = postGifStates.get(image);
           if (!loadOriginal) {
-            // Sólo se prepara la miniatura estática. El navegador no recibe aún el GIF original.
             if (!image.getAttribute('src') && image.dataset.postSrc) image.src = image.dataset.postSrc;
             return existing || null;
           }
-
           if (existing && existing.originalReady) return existing;
           if (existing && existing.originalPromise) return existing.originalPromise;
-
           const originalSource = image.dataset.gifSrc;
           const previewSource = image.dataset.postSrc || image.currentSrc || image.src;
           if (!originalSource) return null;
-
           const button = image.closest('.image-post-button');
           const state = existing || {
             image, button, previewSource, originalSource,
             ready: false, originalReady: false, originalPromise: null, source: originalSource
           };
           postGifStates.set(image, state);
-
           state.originalPromise = new Promise(resolve => {
             const probe = new Image();
             probe.onload = () => {
@@ -2049,7 +1983,6 @@
               resolve(state);
             };
             probe.onerror = () => {
-              // Segundo endpoint directo, útil cuando Drive redirige el endpoint view.
               const fallback = `https://drive.google.com/uc?export=download&id=${image.dataset.gifSrc.split('id=')[1]}`;
               const retry = new Image();
               retry.onload = () => {
@@ -2088,14 +2021,11 @@
           const chosen = pool[Math.floor(Math.random() * pool.length)];
           currentRandomPostImage = chosen;
           preloadNextRandomImage(candidates, chosen, true);
-
-          // Mostrar primero la miniatura disponible: el cambio visual no espera a que Drive entregue el GIF.
           stopGifSlideshow();
           const isGif = chosen.alt.trim().toLowerCase().startsWith('gif');
           const src = isGif
             ? (chosen.dataset.postSrc || chosen.currentSrc || chosen.src)
             : (chosen.currentSrc || chosen.src || chosen.dataset.postSrc);
-
           prepareSingleImageViewer(
             { src, currentSrc: src, alt: chosen.alt },
             (chosen.alt || 'Imagen de Posts') + ' ampliada'
@@ -2104,8 +2034,6 @@
           avatarViewer.classList.add('is-post-random-view');
           pinnedLinkButton.removeAttribute('href');
           pinnedLinkButton.hidden = true;
-
-          // La versión animada se carga en segundo plano y sustituye la miniatura al estar lista.
           if (isGif) {
             preparePostImage(chosen, true).then(state => {
               if (
@@ -2121,11 +2049,8 @@
         postsRandomNextButton.addEventListener('click', event => {
           event.preventDefault();
           event.stopPropagation();
-
-          // Resolver el ámbito desde la página activa del visor. Nunca mezclar Posts y Perfil.
           const isProfileMode = avatarViewer.classList.contains('is-profile-random-view');
           const isPostsMode = avatarViewer.classList.contains('is-post-random-view');
-
           if (isProfileMode && !isPostsMode) {
             showRandomProfileImage();
           } else if (isPostsMode && !isProfileMode) {
@@ -2145,8 +2070,6 @@
           prepareSingleImageViewer(chosen, `${chosen.alt || 'Imagen de Perfil'} ampliada`);
           avatarViewer.classList.remove('is-post-random-view', 'is-profile-image-link-view');
           avatarViewer.classList.add('is-profile-random-view');
-
-          // Cada imagen puede declarar su propia URL en el contenedor, en data-link-url.
           const imageContainer = chosen.closest('.image-post');
           const imageLinkUrl = imageContainer?.dataset.linkUrl?.trim();
           const isGifImage = chosen.alt.trim().toLowerCase().startsWith('gif') ||
@@ -2217,22 +2140,18 @@
               avatarViewer.classList.remove('is-post-random-view');
           avatarViewer.classList.add('is-profile-random-view');
             }
-
             avatarViewer.classList.remove('is-project-link-view', 'is-pinned-extra-view', 'is-profile-image-link-view');
             pinnedLinkButton.removeAttribute('href');
             pinnedLinkButton.hidden = true;
-
             const imageContainer = image.closest('.image-post');
             const imageLinkUrl = imageContainer?.dataset.linkUrl?.trim();
             const isGifImage = image.alt.trim().toLowerCase().startsWith('gif') ||
               /\.gif(?:$|[?#])/i.test(image.currentSrc || image.src || image.dataset.postSrc || '');
-
             if (image.closest('#profile-images-page') && imageLinkUrl && !isGifImage) {
               pinnedLinkButton.href = imageLinkUrl;
               pinnedLinkButton.hidden = false;
               avatarViewer.classList.add('is-profile-image-link-view');
             }
-
             if (image.closest('#ads-page') && imageLinkUrl && !isGifImage) {
               pinnedLinkButton.href = imageLinkUrl;
               pinnedLinkButton.hidden = false;
@@ -2242,7 +2161,7 @@
         });
         pinnedExtraImageButton.addEventListener('click', event => {
           event.stopPropagation();
-          openPinnedExtraImage(pinnedExtraImageButton, 'Imagen adicional del Post ampliada', 'https://n9.cl/8robt');  //link1
+          openPinnedExtraImage(pinnedExtraImageButton, 'Imagen adicional del Post ampliada', 'https://n9.cl/8robt');
         });
         function openPinnedExtraImage(button, altText, href) {
           stopGifSlideshow();
