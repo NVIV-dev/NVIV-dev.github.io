@@ -71,13 +71,30 @@
       button.tab { padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 1; cursor: pointer; }
       .tab-page { position: absolute; z-index: 75; inset: 0; overflow-y: auto; color: #e7e9ea; background: #000; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 180ms ease, visibility 180ms ease; }
       .tab-page.is-visible { opacity: 1; visibility: visible; pointer-events: auto; }
-      .tab-page-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 22px; height: 53px; padding: 0 16px; border-bottom: 1px solid #2f3336; background: rgba(0, 0, 0, .94); }
+      .tab-page-header {
+        position: sticky; top: 0; z-index: 2;
+        display: flex; flex-direction: row; flex-wrap: nowrap;
+        align-items: center; justify-content: flex-start;
+        gap: 22px; box-sizing: border-box;
+        width: 100%; height: 53px; min-height: 53px;
+        padding: 0 16px; border-bottom: 1px solid #2f3336;
+        background: rgba(0, 0, 0, .94);
+      }
+      .tab-page-header .tab-page-back {
+        flex: 0 0 34px; width: 34px; min-width: 34px;
+        margin: 0; align-self: center;
+      }
+      .tab-page-header h2 {
+        display: block; flex: 0 1 auto;
+        margin: 0; padding: 0; line-height: 1.2;
+        white-space: nowrap; align-self: center;
+      }
       #posts-page .tab-page-header { margin-bottom: 16px; }
       #posts-page .tab-page-header::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 16px; border-top: 1px solid #373B3E; background: #000; pointer-events: none; }
       .post-avatar-button { display: block; flex: 0 0 42px; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
       .post-avatar-button .post-avatar { display: block; }
       .response-separator .image-post-button { cursor: default; }
-      .tab-page-header h2 { margin: 0; font-size: 20px; }
+      .tab-page-header h2 { font-size: 20px; }
       .tab-page-back { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: transparent; font-size: 20px; }
       .image-feed { width: 100%; }
       #ads-page .image-feed { display: flex; flex-direction: column-reverse; }
@@ -181,6 +198,13 @@
         bottom: calc(max(16px, env(safe-area-inset-bottom)) + 72px);
         background: rgba(0, 190, 95, .88) !important;
         border-color: rgba(255, 255, 255, .2);
+        text-decoration: none !important;
+      }
+      .avatar-viewer.is-open.is-profile-image-link-view #pinned-link-button,
+      .avatar-viewer.is-open.is-profile-image-link-view #pinned-link-button i {
+        text-decoration: none !important;
+        border-bottom: 0 !important;
+        box-shadow: none;
       }
       #posts-random-next:active { background: rgba(255,255,255,.12); }
       #posts-random-next:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
@@ -704,7 +728,7 @@
       <!--RESPUESTAS-->
       <section id="replies-page" class="tab-page" aria-label="Respuestas" aria-hidden="true">
         <header class="tab-page-header">
-          <button class="tab-page-back" type="button" aria-label="Volver al perfil"><i class="fa-solid fa-arrow-left" style="color: rgb(255, 255, 255);"></i></div>
+          <button class="tab-page-back" type="button" aria-label="Volver al perfil"><i class="fa-solid fa-arrow-left" style="color: rgb(255, 255, 255);"></i></button>
           <h2>Respuestas</h2>
         </header>
         <div class="image-feed" aria-label="Publicaciones de Respuestas">
