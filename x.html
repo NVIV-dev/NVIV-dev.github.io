@@ -200,6 +200,10 @@
         border-color: rgba(255, 255, 255, .2);
         text-decoration: none !important;
       }
+      .avatar-viewer.is-open.is-post-random-view #pinned-link-button,
+      .avatar-viewer.is-open.is-post-random-view.is-project-link-view #pinned-link-button {
+        display: none !important;
+      }
       .avatar-viewer.is-open.is-profile-image-link-view #pinned-link-button,
       .avatar-viewer.is-open.is-profile-image-link-view #pinned-link-button i {
         text-decoration: none !important;
@@ -2096,8 +2100,10 @@
             { src, currentSrc: src, alt: chosen.alt },
             (chosen.alt || 'Imagen de Posts') + ' ampliada'
           );
-          avatarViewer.classList.remove('is-profile-random-view');
+          avatarViewer.classList.remove('is-profile-random-view', 'is-profile-image-link-view', 'is-project-link-view');
           avatarViewer.classList.add('is-post-random-view');
+          pinnedLinkButton.removeAttribute('href');
+          pinnedLinkButton.hidden = true;
 
           // La versión animada se carga en segundo plano y sustituye la miniatura al estar lista.
           if (isGif) {
@@ -2195,7 +2201,7 @@
         document.querySelectorAll('#posts-page img[data-post-src]').forEach(image => postImageObserver.observe(image.closest('.image-post')));
         feedImages.forEach(image => {
           image.addEventListener('click', () => {
-            const isProjectImage = [
+            const isProjectImage = !!image.closest('#projects-page') && [
               '1rY3uv3zromGVzslQtd9pC0XIyS-LcZ0U',
               '1dSJkAa7ppTLDBOuPppRRlaZ--ZTwWPK1'
             ].some(id => (image.currentSrc || image.src).includes(id));
